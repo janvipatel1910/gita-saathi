@@ -23,7 +23,7 @@ function init(){
 /* ---------- who speaks ---------- */
 const SPEAKERS={
   N:["Story","#1f8a8a"], R:["Ram","#2f5fa8"], S:["Sita","#d9534f"], L:["Lakshman","#b7791f"],
-  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"]
+  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"]
 };
 
 /* ---------- Kand list (only Bal Kand is ready so far) ---------- */
@@ -40,7 +40,7 @@ const KEY=n=>"gr-kand-"+n;
 const kandDone=n=>{try{return localStorage.getItem(KEY(n))==="done";}catch(e){return false;}};
 const READY=()=>Object.keys(KANDS).map(Number);
 const kandsDone=()=>KANDLIST.filter(k=>kandDone(k[0])).length;
-const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand";
+const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand", REF_ARA="Ramcharitmanas · Aranya Kand";
 
 /* ---------- a Tulsidas line ---------- */
 // ref: where it comes from · dev: Awadhi text · rom: in English letters · mean: our own simple meaning
@@ -118,6 +118,12 @@ const boat=(x)=>`<g transform="translate(${x} 700)"><path d="M-220 0 Q0 90 220 0
 const chain=(broken)=>broken?`<g transform="translate(800 300)" opacity=".9"><circle r="120" fill="#fff3b0" class="pulse"/><path d="M-60 0 q-30 -40 0 -60 M60 0 q30 40 0 60" stroke="#c9a227" stroke-width="16" fill="none" stroke-linecap="round"/></g>`
   :`<g transform="translate(800 300)">${[-120,-40,40,120].map(x=>`<ellipse cx="${x}" rx="50" ry="28" fill="none" stroke="#c9a227" stroke-width="16"/>`).join("")}</g>`;
 const throne=(padukas)=>`<g transform="translate(800 780)"><rect x="-170" y="-260" width="340" height="260" rx="24" fill="#d99a00"/><rect x="-130" y="-220" width="260" height="140" rx="16" fill="#e05a47"/><rect x="-200" y="-40" width="400" height="40" rx="10" fill="#b8860b"/>${padukas?`<g transform="translate(0 -60)"><ellipse cx="-40" rx="32" ry="14" fill="#8b4a1c"/><ellipse cx="40" rx="32" ry="14" fill="#8b4a1c"/><circle cx="-40" cy="-10" r="8" fill="#f4c430"/><circle cx="40" cy="-10" r="8" fill="#f4c430"/></g><circle cy="-140" r="190" fill="#fff3b0" opacity=".35" class="pulse"/>`:""}</g>`;
+const hut=(x)=>`<g transform="translate(${x} 780)"><path d="M-170 -170 L0 -300 L170 -170Z" fill="#c9a227"/><path d="M-150 -170 H150 V0 H-150Z" fill="#b5835a"/><rect x="-40" y="-110" width="80" height="110" fill="#6b4423"/></g>`;
+const deer=(x,y)=>`<g transform="translate(${x} ${y})"><g class="breathe"><ellipse rx="110" ry="55" fill="#f4c430"/><circle cx="-40" cy="-10" r="9" fill="#fff3b0"/><circle cx="20" cy="10" r="9" fill="#fff3b0"/><circle cx="60" cy="-20" r="8" fill="#fff3b0"/><path d="M80 -30 L130 -110 L160 -100 L120 -20Z" fill="#f4c430"/><circle cx="150" cy="-110" r="28" fill="#f4c430"/><path d="M140 -135 l-20 -40 M160 -135 l20 -40" stroke="#b8860b" stroke-width="8" stroke-linecap="round"/><circle cx="158" cy="-114" r="5" fill="${INK}"/>${[-70,-30,40,80].map(lx=>`<rect x="${lx}" y="30" width="14" height="90" rx="6" fill="#e0b020"/>`).join("")}</g></g>`;
+const bird=(x,y,s,down)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${down?"M-40 0 Q-180 40 -240 10":"M-40 -10 Q-160 -160 -260 -120"}" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>${down?"":`<path d="M40 -10 Q160 -160 260 -120" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>`}<ellipse rx="80" ry="60" fill="#8b5a2b"/><circle cx="70" cy="-60" r="40" fill="#e6e6ec"/><path d="M100 -60 l40 12 l-40 10Z" fill="#f4c430"/><circle cx="80" cy="-68" r="7" fill="${INK}"/>${down?`<path d="M64 -80 q16 -10 32 0" stroke="${INK}" stroke-width="5" fill="none"/>`:""}</g>`;
+const chariot=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-200 0 Q0 80 200 0 L170 -60 H-170Z" fill="#c9a227" stroke="#8b6a10" stroke-width="6"/><path d="M-150 -60 Q0 -200 150 -60" fill="#e0453a" opacity=".85"/><circle cx="-210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/><circle cx="210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/></g>`;
+const basket=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-90 0 Q0 70 90 0Z" fill="#a0703a"/>${[[-50,-10,"#e0453a"],[-10,-24,"#f4c430"],[30,-12,"#7cc576"],[60,-4,"#ff8fa3"],[-30,-30,"#ffb36b"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="22" fill="${c}"/>`).join("")}</g>`;
+const OLDW=(x,y,s,o)=>person(x,y,s,Object.assign({sari:true,hairColor:"#cfcfd6"},o||{}));
 const EXILE={crown:"jata",dress:"#a0703a",trim:"#6b4423"};
 const BOY=(x,y,s,o)=>person(x,y,s,Object.assign({child:true,crown:"mukut",dress:"#f7c948",trim:"#e05a47"},o||{}));
 
@@ -358,6 +364,99 @@ const KANDS={1:{
        ref:REF_AYO,rom:"Nav gayand Raghubeer manu",card:v=>TF("When life changes my plans, like Ram, I will: <strong>{v}</strong>",v),
        on:()=>[
         {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Ayodhya Kand. Next comes Aranya Kand: life in the forest."}]}]}
+ ]}
+]},
+3:{
+  title:"Aranya Kand · Life in the Forest",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"In the forest, Ram, Sita and Lakshman meet wise people and make a little home. A golden deer tricks them, and Ravana carries Sita away. A brave old bird called Jatayu tries to save her, and a kind old lady called Shabari welcomes Ram with fruits and love.",
+  talk:"Who has stood by our family in a hard time? How could we thank them?",
+  scenes:[
+ { art:()=>svg(sky("#cfe8d0","#eef8f1")+forest()+hut(1250)+OLDW(560,800,.85,{id:"A",skin:"#d9a675",dress:"#f6eedf",trim:"#c45f12",bless:true})+SITA(860,800,.85,{dress:"#f08a24",fold:true})),
+   title:"Aranya Kand", sub:"Tulsidas's Ramcharitmanas · Aranya Kand",
+   steps:[
+    {w:"N",t:"Ram, Sita and Lakshman walk deeper into the forest. They visit the ashram of the great sage Atri and his wife, Anasuya."},
+    {w:"N",t:"Anasuya is known everywhere for her wisdom. She takes Sita's hands and gives her a gift: lessons for hard times."},
+    {w:"N",t:()=>RV(REF_ARA,"धीरजु धरम मित्र अरु नारी। आपद काल परिखिअहिं चारी॥","Dheeraju dharam mitra aru naari, aapad kaal parikhiahin chaari.","Patience, goodness, a friend and a wife: these four are truly tested only in hard times.")},
+    {w:"A",t:"When life is easy, everyone seems strong and loyal. Trouble shows you what is real."},
+    {act:"choice",w:"N",q:"Who or what stood by you in a hard time?",
+     opts:[["My family","family"],["A friend","friend"],["My partner","partner"],["My own patience or faith","faith"]],
+     on:k=>[{w:"N",t:{family:"Then your family passed Anasuya's test. Maybe tell them so today.",friend:"Then you have a real friend. Anasuya would say: hold on to them.",partner:"Then your partner passed the hardest test there is.",faith:"Then your patience and faith are real. Hard times proved it."}[k]}]}
+ ]},
+ { art:()=>svg(sky("#e8d8f0","#f8f2fb")+`<rect y="540" width="1600" height="80" fill="#5fb4e0"/>`+forest("#8fd08a","#6cb86c")+hut(1300)+RAM(520,800,.85,Object.assign({mood:S.no?"happy":"happy"},EXILE))+SITA(760,800,.8,{dress:"#f08a24"})+LAKSH(300,800,.75,Object.assign({},EXILE))+person(1010,800,.8,{id:"W",skin:"#d9a675",dress:"#8b3a8b",trim:GOLDC,sari:true,mood:S.no?"angry":"happy"})),
+   steps:[
+    {w:"N",t:"They make a little home at Panchavati, beside the river Godavari. Lakshman builds a hut of leaves and wood. For a while, life is peaceful."},
+    {w:"N",t:"One day, a woman appears. She is Surpanakha, Ravana's sister, in a beautiful disguise. She wants to marry Ram."},
+    {w:"R",t:"I am already married. My wife is here with me."},
+    {w:"N",t:"Surpanakha won't accept the answer. She turns to Lakshman, then back to Ram, and finally, in a rage, she rushes at Sita."},
+    {act:"tap",flag:"no",w:"N",q:"Lakshman steps in to protect Sita.",label:"Lakshman protects Sita",
+     on:()=>[
+      {w:"N",t:"Lakshman stops her and punishes her, and she runs away screaming to her brothers. When their army attacks, Ram defeats it alone."},
+      {w:"N",t:"Then Surpanakha goes to Lanka, to her most powerful brother: Ravana."},
+      {w:"N",t:"Ram's \"no\" was clear and kind. Surpanakha's anger came from refusing to accept it. Respecting someone's \"no\" is part of respecting them."}]}
+ ]},
+ { art:()=>svg(sky("#ffe3b0","#fff6e6")+forest()+hut(1350)+(S.fire?`<circle cx="320" cy="640" r="120" fill="#ffb36b" opacity=".55" class="pulse"/><path class="flick" d="M320 520 C390 600 380 700 320 710 C260 700 250 600 320 520Z" fill="#ffd36b"/>`:"")+SITA(640,800,.85,{dress:"#f08a24",mood:"happy"})+RAM(880,800,.85,Object.assign({},EXILE))+deer(1150,690)),
+   steps:[
+    {w:"N",t:"Tulsidas tells us something special here, something Lakshman doesn't even know. Ram quietly speaks to Sita:"},
+    {w:"R",t:()=>RV(REF_ARA,"सुनहु प्रिया ब्रत रुचिर सुसीला। मैं कछु करबि ललित नरलीला॥<br>तुम्ह पावक महुँ करहु निवासा। जौ लगि करौं निसाचर नासा॥","Sunahu priya brat ruchir suseela, main kachhu karabi lalit naraleela. Tumh paavak mahun karahu nivaasa, jau lagi karaun nisaachar naasa.","Listen, my dear, so good and true: I am going to play a part in a human drama. Stay safe within the sacred fire until I have destroyed the demons.")},
+    {act:"tap",flag:"fire",w:"N",q:"Sita agrees.",label:"Sita steps into the sacred fire",
+     on:()=>[
+      {w:"N",t:"The real Sita rests safely in the fire. Only her shadow-form stays behind, looking and speaking just like her. This is how Tulsidas tells it."},
+      {w:"N",t:"Soon after, a golden deer appears near the hut, shining, with silver spots. It's really the demon Marich in disguise, sent by Ravana."},
+      {w:"S",t:"How beautiful! Please, my lord, bring it to me."},
+      {act:"choice",w:"N",q:"Something shiny can pull anyone off their path. What tempts you most?",
+       opts:[["Shopping or new things","shop"],["My phone","phone"],["An offer that looks too good","offer"],["Not much, really","none"]],
+       on:k=>[{w:"N",t:{shop:"You're not alone! Before buying, wait a day. If it still feels right tomorrow, it's probably real gold.",phone:"Phones are today's golden deer: lovely to look at, and they lead us far from home. Try putting it away for an hour.",offer:"Wise to watch for. If something looks too good to be true, take your time, and ask someone you trust.",none:"That's a real strength. Keep it!"}[k]},
+        {w:"N",t:"Ram chases the deer deep into the forest. When his arrow finally hits it, Marich cries out in Ram's voice: \"Lakshman! Help!\""},
+        {w:"N",t:"Sita is frightened and sends Lakshman to help Ram. Now she is alone."}]}]}
+ ]},
+ { art:()=>svg(sky(S.jatayu?"#c8b8d8":"#ffd9a8",S.jatayu?"#ece4f2":"#fff3dc")+forest()+hut(1350)+(S.jatayu?chariot(850,260)+SITA(850,230,.45,{dress:"#f08a24",mood:"sad"})+bird(420,220,.7,false):person(700,800,.85,{id:"X",skin:"#b98a5e",dress:"#f08a24",trim:"#c45f12",crown:"jata",hairColor:"#2a1a1a",beard:"#2a1a1a",mood:"happy"})+SITA(1000,800,.8,{dress:"#f08a24",fold:true}))),
+   steps:[
+    {w:"N",t:"A holy man appears at the door, asking for food. Sita kindly comes out to give him alms."},
+    {w:"N",t:"But it isn't a holy man. It's Ravana, the ten-headed king of Lanka, in disguise. He seizes Sita and carries her into his flying chariot."},
+    {w:"S",t:"Ram! Lakshman! Help me!"},
+    {w:"N",t:"High in the sky, an old vulture hears her cry. It's Jatayu, a dear friend of King Dasharath."},
+    {act:"tap",flag:"jatayu",w:"N",q:"Jatayu is old and tired. Ravana is the strongest warrior in the world.",label:"Jatayu flies to save Sita",
+     on:()=>[
+      {w:"Y",t:"Ravana! Let her go! That is my friend's daughter-in-law!"},
+      {w:"N",t:"Jatayu fights with all his strength. But Ravana cuts his wings, and the brave old bird falls to the ground. The chariot flies away to Lanka."},
+      {w:"N",t:"Jatayu knew he probably couldn't win. He fought anyway. Courage is doing what's right, even when you might lose."}]}
+ ]},
+ { art:()=>svg(sky("#c8c8d8","#ececf2")+forest("#8fb08a","#6c946c")+hut(1350)+RAM(700,800,.9,Object.assign({mood:"sad"},EXILE))+tears(700,800,.9)+LAKSH(950,800,.78,Object.assign({mood:"sad"},EXILE))+[[250,300],[420,240],[1180,280]].map(([x,y])=>`<path d="M${x-30} ${y} q15 -18 30 0 q15 -18 30 0" stroke="${INK}" stroke-width="5" fill="none"/>`).join("")),
+   steps:[
+    {w:"N",t:"Ram and Lakshman hurry back. The hut is empty. Sita is gone."},
+    {w:"N",t:"And the Lord of the whole universe, who knows everything, wanders through the forest weeping like any husband who has lost his wife. He asks the birds, the deer, even the bees:"},
+    {w:"R",t:()=>RV(REF_ARA,"हे खग मृग हे मधुकर श्रेनी। तुम्ह देखी सीता मृगनैनी॥","He khag mrig he madhukar shreni, tumh dekhi Sita mriganaini.","O birds, O deer, O rows of humming bees, have you seen my Sita, with eyes as gentle as a deer's?")},
+    {w:"N",t:"Ram doesn't hide his tears. Grief isn't weakness. Even God, in human form, cried for the one he loved."},
+    {act:"breath",w:"N",q:"Let's sit quietly with Ram for a moment. Press and hold while you breathe in, let go to breathe out. Three times.",
+     on:()=>[{w:"N",t:"If you're missing someone right now, it's okay to cry, like Ram. Tears are love, finding a way out."}]}
+ ]},
+ { art:()=>svg(sky("#d8e0e8","#f0f4f8")+forest()+bird(980,760,.6,true)+RAM(620,800,.85,Object.assign({mood:"sad",fold:true},EXILE))+LAKSH(360,800,.75,Object.assign({mood:"sad"},EXILE))),
+   steps:[
+    {w:"N",t:"Further on, they find Jatayu lying on the ground, badly hurt. Ram kneels and gently takes the old bird's head in his lap."},
+    {w:"Y",t:"Ram… Ravana took Sita. They flew south. I tried to stop him. I'm sorry."},
+    {w:"R",t:"Stay, dear father. Let me heal you."},
+    {w:"N",t:"But Jatayu has given everything. With Ram's face before him, he is at peace."},
+    {w:"N",t:()=>RV(REF_ARA,"अबिरल भगति माँगि बर गीध गयेउ हरिधाम।<br>तेहि कै क्रिया जथोचित निज कर कीन्ही राम॥","Abiral bhagati maangi bar, geedh gayeu Haridhaam. Tehi kai kriya jathochit, nij kar keenhi Ram.","The vulture asked for one gift, unbroken devotion, and went to the Lord's home. Ram performed his last rites, with full respect, with his own hands.")},
+    {w:"N",t:"Ram, the prince of Ayodhya, honoured a bird as his own father. To Ram, family isn't only about blood. It's about love."}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+forest()+`<path d="M0 820 Q800 760 1600 820" stroke="#f4c430" stroke-width="12" fill="none" stroke-dasharray="6 26"/>`+hut(1380)+OLDW(1020,800,.8,{id:"H",skin:"#8a5a3a",dress:"#e8e0d0",trim:"#2f6f4a",fold:!S.fruit,mood:"happy"})+(S.fruit?basket(820,700):"")+RAM(560,800,.85,Object.assign({mood:"happy"},EXILE))+LAKSH(330,800,.75,Object.assign({},EXILE))),
+   steps:[
+    {w:"N",t:"In another part of the forest lives Shabari, a very old woman from a forest tribe. Long ago, her guru told her: \"One day, Ram will come to you.\""},
+    {w:"N",t:"So every single day, for years and years, she has swept the path and picked fresh fruit, just in case today is the day."},
+    {w:"N",t:"And today, it is. Ram is at her door. Shabari falls at his feet, crying with joy."},
+    {act:"tap",flag:"fruit",w:"N",q:"Shabari brings out her very best fruits.",label:"Help Shabari offer her fruits",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_ARA,"कंद मूल फल सुरस अति दिए राम कहुँ आनि।<br>प्रेम सहित प्रभु खाए बारंबार बखानि॥","Kand mool phal suras ati, die Ram kahun aani. Prem sahit prabhu khaae, baarambaar bakhaani.","She brought Ram the sweetest roots and fruits. The Lord ate them with love, praising them again and again.")},
+      {w:"H",t:"Lord, I'm only a poor, uneducated woman from the forest. How can I be worthy of you?"},
+      {w:"R",t:()=>RV(REF_ARA,"कह रघुपति सुनु भामिनि बाता। मानौं एक भगति कर नाता॥","Kah Raghupati sunu bhaamini baata, maanaun ek bhagati kar naata.","Ram said: Listen to me, dear lady. I recognise only one relationship: love and devotion.")},
+      {w:"N",t:"Not family, not wealth, not education, not status. Only love. Then Ram teaches Shabari nine simple ways to love God, starting with keeping good company and listening to his stories, just like you're doing now."},
+      {act:"write",w:"N",q:"Make your card. Like Shabari, what can I offer with love this week?",ph:"e.g. Cook for a friend who's having a hard time",
+       ref:REF_ARA,rom:"Maanaun ek bhagati kar naata",card:v=>TF("Like Shabari, I will offer with love: <strong>{v}</strong>",v),
+       on:()=>[
+        {w:"N",t:"Shabari tells Ram where to go next: to Pampa lake and Rishyamook mountain, where a monkey king called Sugriva can help him find Sita."},
+        {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Aranya Kand. Next comes Kishkindha Kand, where Ram meets Hanuman."}]}]}
  ]}
 ]}};
 
