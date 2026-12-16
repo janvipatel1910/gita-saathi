@@ -400,7 +400,7 @@ function TR(ref){
   if(LANG==="en"||!ref) return ref;
   return String(ref).replace(/\(([\d.]+) in some editions\)/,(m,n)=>"("+TF("{v} in some editions",n)+")").replace("All 18 chapters",T("All 18 chapters")).replace("Bhagavad Gita",GITA[LANG]);
 }
-function SCR(dev){return LANG==="gu"?dev.replace(/[\u0900-\u097F]/g,c=>(c==="।"||c==="॥")?c:String.fromCharCode(c.charCodeAt(0)+0x180)):dev;}
+function SCR(dev){return LANG==="gu"?dev.replace(/[\u0900-\u097F]/g,c=>(c==="।"||c==="॥")?c:String.fromCharCode(c.charCodeAt(0)+0x180)).replace(/\s*([।॥])/g,"\u00a0$1"):dev;}
 function ROM(r){return LANG==="en"?r:"";}
 /* ---------- Krishna (original design) ---------- */
 const SK="#3f7fd0",GOLD="#f4c430",HAIR="#1c1c2e";
@@ -2213,7 +2213,7 @@ startScene(0);
 
 (function(){const b=document.createElement("button");b.type="button";b.id="soundBtn";b.className="soundbtn";b.onclick=()=>Sound.toggle();document.body.appendChild(b);Sound.paint();})();
 // Helpers the Ramayan section (ramayan.js) uses.
-window.GG={T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,lang:()=>LANG,fam:()=>FAM};
+window.GG={T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang,lang:()=>LANG,fam:()=>FAM};
 mainHome();
 })();
 </script>

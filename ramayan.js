@@ -11,11 +11,11 @@
 (function(){
 "use strict";
 // Helpers shared by index.html (window.GG). Picked up the first time a Ramayan screen opens.
-let T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,app;
+let T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang,app;
 const LG=()=>window.GG.lang(), FAMon=()=>window.GG.fam().on;
 function init(){
   if(T) return;
-  ({T,TF,bil,bilVerses,SCR,svg,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice}=window.GG);
+  ({T,TF,bil,bilVerses,SCR,svg,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang}=window.GG);
   const sky0=window.GG.sky; sky=(a,b,c)=>sky0(a,b)+(c||"");
   app=document.getElementById("app");
 }
@@ -174,6 +174,7 @@ const KANDS={1:{
    steps:[
     {w:"N",t:"The boys grow up. One day the great sage Vishwamitra arrives at the palace."},
     {w:"V",t:"O King, demons keep spoiling our yagya in the forest. Send Ram and Lakshman with me. They will protect it."},
+    {w:"V",t:()=>RV(REF_BAL,"अनुज समेत देहु रघुनाथा। निसिचर बध मैं होब सनाथा॥","Anuj samet dehu Raghunaatha, nisichar badh main hob sanaatha.","Give me Ram, together with his younger brother. Once the demons are destroyed, I will be safe and protected.")},
     {w:"D",t:"Great sage, ask for my kingdom, my wealth, even my life. But don't ask for Ram. He is still so young."},
     {w:"N",t:"Guru Vasishtha gently explains that the boys will be safe, and that this journey will make them who they are meant to be."},
     {act:"choice",w:"N",q:"If you were King Dasharath, what would you do?",
@@ -211,6 +212,8 @@ const KANDS={1:{
    steps:[
     {w:"N",t:"In Janakpur, King Janak has set a test: whoever can lift and string Lord Shiva's great bow will marry his daughter, Sita."},
     {w:"N",t:"Early one morning, in the palace garden, Ram goes to pick flowers for his guru. Sita has come to pray to Mother Gauri."},
+    {w:"N",t:"Before Ram even sees her, he hears her:"},
+    {w:"N",t:()=>RV(REF_BAL,"कंकन किंकिनि नूपुर धुनि सुनि। कहत लषन सन राम हृदय गुनि॥","Kankan kinkini noopur dhuni suni, kahat Lashan san Ram hriday guni.","Hearing the soft music of bangles, waist-bells and anklets, Ram thought deeply in his heart and spoke to Lakshman.")},
     {w:"N",t:"For the first time, they see each other. Neither says a word. Sita quietly prays: <em>Mother, may the one my heart has chosen be mine.</em>"},
     {w:"S",t:"Mother Gauri, you know what is in my heart. Please bless me."},
     {w:"N",t:"The goddess's garland slips down, as if to say: <em>Your wish will come true.</em>"}
@@ -249,7 +252,8 @@ const KANDS={1:{
  ]},
  { art:()=>svg(sky("#ffe3ec","#fff6f8")+palace()+[180,420,700,980,1260,1460].map((x,i)=>`<circle cx="${x}" cy="${150+i%3*70}" r="16" fill="${["#ff8fa3","#f4c430","#ffb36b"][i%3]}"/>`).join("")+KING(260,800,.8,{id:"D"})+SITA(620,800,.85,{})+RAM(900,800,.85,{})+KING(1260,800,.8,{id:"J",dress:"#2f8a6a"})),
    steps:[
-    {w:"N",t:"King Dasharath arrives from Ayodhya with a grand wedding procession. Ram and Sita are married in Janakpur, and so are his three brothers. There is music and joy everywhere."}
+    {w:"N",t:"King Dasharath arrives from Ayodhya with a grand wedding procession. Ram and Sita are married in Janakpur, and so are his three brothers. There is music and joy everywhere."},
+    {w:"N",t:()=>RV(REF_BAL,"भुवन चारि दस भयेउ उछाहू। जनक सुता रघुबीर बिआहू॥","Bhuvan chaari das bhayeu uchhaahu, Janak suta Raghubeer biaahu.","All fourteen worlds were filled with joy: it was the wedding of Janak's daughter and Ram.")}
  ]},
  { art:()=>svg(sky("#ffd9c2","#fff1e6")+palace()+doli()+KING(260,800,.8,{id:"J",mood:"sad",dress:"#2f8a6a"})+tears(260,800,.8)+SITA(560,800,.8,{mood:"sad"})+tears(560,800,.8)+RAM(820,800,.8,{mood:"happy"})),
    steps:[
@@ -278,6 +282,8 @@ const KANDS={1:{
     {w:"N",t:"Ram and Sita have come home to Ayodhya. Years pass happily. King Dasharath is growing old."},
     {w:"D",t:"Tomorrow, Ram will be crowned king of Ayodhya!"},
     {w:"N",t:"The whole city decorates its doors with flowers. Everyone loves Ram. But one person isn't happy: Manthara, the maid of Queen Kaikeyi."},
+    {w:"M",t:()=>RV(REF_AYO,"कोउ नृप होउ हमहि का हानी। चेरि छाड़ि अब होब कि रानी॥","Kou nrip hou hamahi ka haani, cheri chhaadi ab hob ki raani.","Whoever becomes king, what do I lose? I'm only a maid. I'll never be a queen.")},
+    {w:"N",t:"At first, Manthara pretends she doesn't care. Then, little by little, she fills Kaikeyi's mind with fear."},
     {w:"M",t:"My queen, if Ram becomes king, your son Bharat will be nothing. Ask the king for the two boons he once promised you. Do it now."},
     {w:"N",t:"Kaikeyi loved Ram like her own son. But Manthara's words slowly change her heart."},
     {act:"tap",flag:"boons",w:"N",q:"That night, Kaikeyi asks King Dasharath for her two boons.",label:"Hear the two boons",
@@ -356,6 +362,7 @@ const KANDS={1:{
  { art:()=>svg(sky("#ffe9c2","#fff8ea")+palace()+throne(S.padukas)+person(330,800,.8,{id:"B",skin:"#3f6fb8",dress:"#a0703a",trim:"#6b4423",crown:"jata",fold:true,mood:"happy"})),
    steps:[
     {w:"N",t:"Bharat asks Ram for one thing: his padukas, his wooden sandals."},
+    {w:"N",t:()=>RV(REF_AYO,"प्रभु करि कृपा पाँवरीं दीन्हीं। सादर भरत सीस धरि लीन्हीं॥","Prabhu kari kripa paanvarin deenhin, saadar Bharat sees dhari leenhin.","With great kindness, the Lord gave his sandals, and Bharat respectfully placed them on his head.")},
     {act:"tap",flag:"padukas",w:"N",q:"Bharat carries the padukas home on his head.",label:"Place the padukas on the throne",
      on:()=>[
       {w:"N",t:"For fourteen years, Bharat rules Ayodhya in Ram's name. He lives outside the city like a hermit, and every decision is made before Ram's padukas."},
@@ -388,6 +395,7 @@ const KANDS={1:{
    steps:[
     {w:"N",t:"They make a little home at Panchavati, beside the river Godavari. Lakshman builds a hut of leaves and wood. For a while, life is peaceful."},
     {w:"N",t:"One day, a woman appears. She is Surpanakha, Ravana's sister, in a beautiful disguise. She wants to marry Ram."},
+    {w:"N",t:()=>RV(REF_ARA,"सूपनखा रावन कै बहिनी। दुष्ट हृदय दारुन जस अहिनी॥","Soopanakha Raavan kai bahini, dusht hriday daarun jas ahini.","Surpanakha, Ravana's sister, had a cruel heart, as fierce as a snake's.")},
     {w:"R",t:"I am already married. My wife is here with me."},
     {w:"N",t:"Surpanakha won't accept the answer. She turns to Lakshman, then back to Ram, and finally, in a rage, she rushes at Sita."},
     {act:"tap",flag:"no",w:"N",q:"Lakshman steps in to protect Sita.",label:"Lakshman protects Sita",
@@ -415,8 +423,9 @@ const KANDS={1:{
    steps:[
     {w:"N",t:"A holy man appears at the door, asking for food. Sita kindly comes out to give him alms."},
     {w:"N",t:"But it isn't a holy man. It's Ravana, the ten-headed king of Lanka, in disguise. He seizes Sita and carries her into his flying chariot."},
-    {w:"S",t:"Ram! Lakshman! Help me!"},
+    {w:"S",t:()=>RV(REF_ARA,"हा जगदैकबीर रघुराया। केहिं अपराध बिसारेहु दाया॥","Haa jagadaikabeer Raghuraaya, kehin aparaadh bisaarehu daaya.","O Ram, the one true hero of the world! For what fault have you forgotten your kindness to me?")},
     {w:"N",t:"High in the sky, an old vulture hears her cry. It's Jatayu, a dear friend of King Dasharath."},
+    {w:"N",t:()=>RV(REF_ARA,"गीधराज सुनि आरत बानी। रघुकुल तिलक नारि पहिचानी॥","Geedharaaj suni aarat baani, Raghukul tilak naari pahichaani.","The king of vultures heard her desperate cry, and knew at once: this was the wife of the jewel of Raghu's family.")},
     {act:"tap",flag:"jatayu",w:"N",q:"Jatayu is old and tired. Ravana is the strongest warrior in the world.",label:"Jatayu flies to save Sita",
      on:()=>[
       {w:"Y",t:"Ravana! Let her go! That is my friend's daughter-in-law!"},
@@ -465,22 +474,23 @@ let S={};
 function kandList(){
   init(); stopVoice();
   const ready=READY();
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button></div>
+  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
    <h1>${T("The Ramayan Story")}</h1><p class="lead">${T("Tulsidas's Ramcharitmanas, Kand by Kand. Each one is a story where you make choices and keep a card at the end.")}</p>
    <div class="chlist">${KANDLIST.map(([n,name,about])=>{const ok=ready.includes(n),d=kandDone(n);
      return `<button class="ch${ok?" open":""}${d?" done":""}" type="button" data-k="${n}"${ok?"":" disabled aria-disabled=\"true\""}><span class="n">${n}</span><span class="t"><b>${T(about)}</b><i>${T(name)}</i></span><span class="s">${T(!ok?"Coming soon":d?"Play again":"Play")}</span></button>`;}).join("")}</div>
    <p class="tiny">${T("Stories are retold in simple words. Tulsidas's own lines are always shown with the Kand they come from.")}</p>
    ${HOME_HELP_()}`;
   document.getElementById("toHome").onclick=()=>mainHome();
+  bindLang(kandList);
   app.querySelectorAll(".ch[data-k]").forEach(b=>{if(!b.disabled) b.onclick=()=>kandStory(+b.dataset.k);});
   window.scrollTo(0,0);
 }
 
-function kandStory(N){
+function kandStory(N,startAt){
   init(); stopVoice();
   const K=KANDS[N]; if(!K) return kandList();
   S={};
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toKands" type="button">${T("‹ Kands")}</button></div>
+  app.innerHTML=`<div class="controls"><button class="ghost" id="toKands" type="button">${T("‹ Kands")}</button><span class="spacer"></span>${langBar()}</div>
   <header class="shead"><h2>${T(K.title)}</h2><div class="dots" id="dots" aria-hidden="true"></div></header>
   ${FAMon()&&K.kids?`<div class="kids"><b>${T("For children")}</b><p>${bil(K.kids)}</p></div>`:""}
   ${LG()!=="en"&&!(K.langs||[]).includes(LG())?`<p class="note-lang">${T("This Kand hasn't been translated yet, so it's shown in English for now.")}</p>`:""}
@@ -589,7 +599,8 @@ function kandStory(N){
   document.addEventListener("keydown",window.__sk);
   tts.onchange=()=>{ if(tts.checked) speak(say.innerHTML); else if(synth) try{synth.cancel();}catch(e){} };
   window.scrollTo(0,0);
-  startScene(0);
+  bindLang(()=>{if(synth)try{synth.cancel();}catch(e){} kandStory(N,sc);});
+  startScene(Math.min(startAt||0,scenes.length-1));
 }
 
 /* ---------- used by the home page ---------- */
