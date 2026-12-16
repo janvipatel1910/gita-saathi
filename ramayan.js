@@ -23,7 +23,7 @@ function init(){
 /* ---------- who speaks ---------- */
 const SPEAKERS={
   N:["Story","#1f8a8a"], R:["Ram","#2f5fa8"], S:["Sita","#d9534f"], L:["Lakshman","#b7791f"],
-  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"]
+  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"]
 };
 
 /* ---------- Kand list (only Bal Kand is ready so far) ---------- */
@@ -40,7 +40,7 @@ const KEY=n=>"gr-kand-"+n;
 const kandDone=n=>{try{return localStorage.getItem(KEY(n))==="done";}catch(e){return false;}};
 const READY=()=>Object.keys(KANDS).map(Number);
 const kandsDone=()=>KANDLIST.filter(k=>kandDone(k[0])).length;
-const REF_BAL="Ramcharitmanas · Bal Kand";
+const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand";
 
 /* ---------- a Tulsidas line ---------- */
 // ref: where it comes from · dev: Awadhi text · rom: in English letters · mean: our own simple meaning
@@ -113,6 +113,12 @@ const tears=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M
 const doli=()=>`<g transform="translate(1380 760)"><rect x="-130" y="-190" width="260" height="170" rx="18" fill="#e0453a"/><path d="M-150 -190 Q0 -290 150 -190Z" fill="#f4c430"/><rect x="-60" y="-160" width="120" height="110" rx="10" fill="#ffd36b" opacity=".8"/><line x1="-260" y1="-110" x2="260" y2="-110" stroke="#8b4a1c" stroke-width="16" stroke-linecap="round"/></g>`;
 const shadow=(gone)=>gone?`<circle cx="1180" cy="420" r="150" fill="#fff3b0" class="pulse"/><circle cx="1180" cy="420" r="60" fill="#fffbe0"/>`
   :`<g transform="translate(1180 560)"><path d="M-230 260 Q-260 -40 -120 -200 Q0 -300 120 -200 Q260 -40 230 260Z" fill="#3b2a4a" opacity=".92"/><path d="M-90 -80 l50 20 M90 -80 l-50 20" stroke="#ff6b4a" stroke-width="14" stroke-linecap="round"/><circle cx="-60" cy="-50" r="16" fill="#ff6b4a"/><circle cx="60" cy="-50" r="16" fill="#ff6b4a"/></g>`;
+const river=()=>`<rect y="600" width="1600" height="300" fill="#5fb4e0"/><path d="M0 640 Q200 620 400 640 T800 640 T1200 640 T1600 640" stroke="#a9dcf5" stroke-width="8" fill="none" class="pulse"/><path d="M0 720 Q200 700 400 720 T800 720 T1200 720 T1600 720" stroke="#a9dcf5" stroke-width="6" fill="none"/>`;
+const boat=(x)=>`<g transform="translate(${x} 700)"><path d="M-220 0 Q0 90 220 0 L190 -30 H-190Z" fill="#8b5a2b"/><rect x="-6" y="-260" width="12" height="230" fill="#6b4423"/></g>`;
+const chain=(broken)=>broken?`<g transform="translate(800 300)" opacity=".9"><circle r="120" fill="#fff3b0" class="pulse"/><path d="M-60 0 q-30 -40 0 -60 M60 0 q30 40 0 60" stroke="#c9a227" stroke-width="16" fill="none" stroke-linecap="round"/></g>`
+  :`<g transform="translate(800 300)">${[-120,-40,40,120].map(x=>`<ellipse cx="${x}" rx="50" ry="28" fill="none" stroke="#c9a227" stroke-width="16"/>`).join("")}</g>`;
+const throne=(padukas)=>`<g transform="translate(800 780)"><rect x="-170" y="-260" width="340" height="260" rx="24" fill="#d99a00"/><rect x="-130" y="-220" width="260" height="140" rx="16" fill="#e05a47"/><rect x="-200" y="-40" width="400" height="40" rx="10" fill="#b8860b"/>${padukas?`<g transform="translate(0 -60)"><ellipse cx="-40" rx="32" ry="14" fill="#8b4a1c"/><ellipse cx="40" rx="32" ry="14" fill="#8b4a1c"/><circle cx="-40" cy="-10" r="8" fill="#f4c430"/><circle cx="40" cy="-10" r="8" fill="#f4c430"/></g><circle cy="-140" r="190" fill="#fff3b0" opacity=".35" class="pulse"/>`:""}</g>`;
+const EXILE={crown:"jata",dress:"#a0703a",trim:"#6b4423"};
 const BOY=(x,y,s,o)=>person(x,y,s,Object.assign({child:true,crown:"mukut",dress:"#f7c948",trim:"#e05a47"},o||{}));
 
 /* ---------- Bal Kand ---------- */
@@ -251,6 +257,107 @@ const KANDS={1:{
      on:k=>[{w:"N",t:{parents:"Then call them today, even for two minutes. Somewhere, a parent is waiting to hear your voice.",grand:"Then call them today. Grandparents treasure every call, however short.",sib:"Then send them a message today. Siblings carry our childhood with them.",friend:"Then message them today. Old friendships are like Ayodhya: always there to come home to."}[k]},
       {w:"N",t:"Sita reaches Ayodhya, and the whole city lights diyas to welcome her home."},
       {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Bal Kand. Next comes Ayodhya Kand, where life is about to change."}]}
+ ]}
+]},
+2:{
+  title:"Ayodhya Kand · Exile and Bharat's Love",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"Ram was about to become king, but instead he had to live in the forest for 14 years. He went calmly, with Sita and Lakshman. A kind boatman helped them across the river, and Ram's brother Bharat loved him so much that he refused to take the throne.",
+  talk:"Has a plan in our family ever changed suddenly? What helped us get through it?",
+  scenes:[
+ { art:()=>svg(sky("#ffd9a8","#fff3dc")+palace()+[200,400,1200,1400].map(x=>`<path d="M${x-60} 300 Q${x} 340 ${x+60} 300" stroke="#e05a47" stroke-width="10" fill="none"/>`).join("")+KING(520,780,.85,{id:"D",mood:S.boons?"sad":"happy"})+person(1080,780,.85,{id:"K",skin:"#e2b48a",dress:"#7a4fb0",trim:GOLDC,sari:true,mood:S.boons?"angry":"happy"})+(S.boons?"":person(1340,800,.7,{id:"M",skin:"#c98a5e",dress:"#8a8a9a",trim:"#5a5a6a",sari:true,hairColor:"#9a9aa6"}))),
+   title:"Ayodhya Kand", sub:"Tulsidas's Ramcharitmanas · Ayodhya Kand",
+   steps:[
+    {w:"N",t:"Ram and Sita have come home to Ayodhya. Years pass happily. King Dasharath is growing old."},
+    {w:"D",t:"Tomorrow, Ram will be crowned king of Ayodhya!"},
+    {w:"N",t:"The whole city decorates its doors with flowers. Everyone loves Ram. But one person isn't happy: Manthara, the maid of Queen Kaikeyi."},
+    {w:"M",t:"My queen, if Ram becomes king, your son Bharat will be nothing. Ask the king for the two boons he once promised you. Do it now."},
+    {w:"N",t:"Kaikeyi loved Ram like her own son. But Manthara's words slowly change her heart."},
+    {act:"tap",flag:"boons",w:"N",q:"That night, Kaikeyi asks King Dasharath for her two boons.",label:"Hear the two boons",
+     on:()=>[
+      {w:"K",t:"First: make my son Bharat the king. Second: send Ram to live in the forest for fourteen years."},
+      {w:"N",t:"The king falls to the ground. In one night, the happiest day of Ayodhya becomes the saddest."},
+      {act:"choice",w:"N",q:"Has a big plan in your life ever changed suddenly?",
+       opts:[["Moving to a new country","move"],["A job, visa or study plan","job"],["A family plan or celebration","family"],["Not yet","notyet"]],
+       on:k=>[{w:"N",t:{move:"Then you already know a little of Ram's story: leaving the place you love, for a life you didn't plan.",job:"That can feel like the ground moving under your feet. Watch how Ram handles it.",family:"That hurts, because family plans carry so much love. Watch how Ram handles it.",notyet:"It happens to everyone sooner or later. Ram's way of handling it is worth remembering."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky("#cfd8e8","#eef2f8")+palace()+KING(560,800,.85,{id:"D",mood:"sad"})+tears(560,800,.85)+person(1040,800,.85,{id:"K",skin:"#e2b48a",dress:"#7a4fb0",trim:GOLDC,sari:true,mood:"angry"})),
+   steps:[
+    {w:"D",t:"Kaikeyi, ask for anything else. My kingdom, my wealth, my life. Not this."},
+    {w:"N",t:"But long ago, King Dasharath had given his word. And in his family, a promise was sacred:"},
+    {w:"N",t:()=>RV(REF_AYO,"रघुकुल रीति सदा चलि आई। प्रान जाहु बरु बचनु न जाई॥","Raghukul reeti sada chali aai, praan jaahu baru bachanu na jaai.","This has always been the way of Raghu's family: life may go, but a promise must never be broken.")},
+    {w:"N",t:"Keeping your word can cost a lot. But it's the reason people can trust you with their hearts."}
+ ]},
+ { art:()=>svg(sky(S.free?"#cfe8f5":"#e8dcc8",S.free?"#f3f9fc":"#f8f2e8")+palace()+chain(S.free)+RAM(800,800,.9,{fold:true,bow:false,mood:"happy"})),
+   steps:[
+    {w:"N",t:"In the morning, Ram is called. He hears everything: no crown, and fourteen years in the forest."},
+    {w:"N",t:"Everyone waits for him to be angry or to cry. Instead, Ram smiles."},
+    {w:"R",t:"Mother, a son who can keep his father's word is lucky. And my dear Bharat will be king. What could be better?"},
+    {act:"tap",flag:"free",w:"N",q:"Tulsidas tells us what was really happening inside Ram's heart.",label:"See inside Ram's heart",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_AYO,"नव गयंद रघुबीर मनु राजु अलान समान।<br>छूट जानि बन गवनु सुनि उर अनंदु अधिकान॥","Nav gayand Raghubeer manu, raaju alaan samaan. Chhoot jaani ban gavanu suni, ur anandu adhikaan.","Ram's mind was like a young elephant, and being king was like the chain that ties it. When he heard he must go to the forest, he felt set free, and joy grew in his heart.")},
+      {w:"N",t:"Ram didn't pretend to be happy. He found what was good in the new path, and chose to see it."},
+      {w:"N",t:"When plans fall apart, the new road can still lead somewhere beautiful. Not straight away, perhaps. But it can."}]}
+ ]},
+ { art:()=>svg(sky("#ffe3b0","#fff6e6")+palace()+person(400,800,.8,{id:"U",skin:"#e2b48a",dress:"#2f8a6a",trim:GOLDC,sari:true,mood:"sad"})+tears(400,800,.8)+SITA(700,800,.85,Object.assign({},{dress:"#f08a24"}))+RAM(950,800,.85,Object.assign({},EXILE))+LAKSH(1200,800,.78,Object.assign({},EXILE))),
+   steps:[
+    {w:"R",t:"Sita, the forest is full of danger: thorns, storms and wild animals. Stay here in the palace with my mothers."},
+    {w:"S",t:"My lord, without you, this palace would be empty for me."},
+    {w:"N",t:()=>RV(REF_AYO,"जिअ बिनु देह नदी बिनु बारी। तैसिअ नाथ पुरुष बिनु नारी॥","Jia binu deh nadi binu baari, taisia naath purush binu naari.","Like a body without life, or a river without water, so, my lord, is a wife without her husband.")},
+    {w:"N",t:"For Sita, home isn't a building. Home is wherever the people she loves are."},
+    {w:"L",t:"And I'm coming too, brother. I will guard you both, day and night."},
+    {w:"N",t:"Queen Kaushalya blesses them through her tears. The three of them leave Ayodhya in simple forest clothes, and the whole city follows them, crying."},
+    {act:"choice",w:"N",q:"For many families abroad, home is people, not a place. Who makes somewhere feel like home for you?",
+     opts:[["My partner or children","family"],["My parents","parents"],["My friends","friends"],["My faith","faith"]],
+     on:k=>[{w:"N",t:{family:"Then wherever you are together, that's your Ayodhya, just as it was for Sita.",parents:"Then even a phone call can bring a little of home to you, wherever you are.",friends:"Then the friends you choose are your family too. Lakshman chose Ram, every single day.",faith:"Then you carry home with you everywhere, like Ram carried Ayodhya in his heart."}[k]}]}
+ ]},
+ { art:()=>svg(sky("#bfe3f5","#eef8fc")+river()+`<path d="M0 560 H860 Q960 600 900 700 Q820 780 0 790Z" fill="#e3c48a"/><path d="M0 560 H860" stroke="#7cc576" stroke-width="18"/>`+boat(S.washed?1050:1250)+person(S.washed?1050:1250,690,.6,{id:"T",skin:"#8a5a3a",dress:"#f6eedf",trim:"#1f6f8b",hairColor:INK,mood:"happy"})+SITA(260,700,.7,{dress:"#f08a24"})+RAM(480,700,.75,Object.assign({},EXILE))+LAKSH(690,700,.68,Object.assign({},EXILE))),
+   steps:[
+    {w:"N",t:"They reach the banks of the river Ganga. Ram asks the boatman, Kevat, to take them across."},
+    {w:"N",t:()=>RV(REF_AYO,"माँगी नाव न केवटु आना। कहै तुम्हार मरमु मैं जाना॥","Maangi naav, na kevatu aana. Kahai tumhaar maramu main jaana.","Ram asked for the boat, but Kevat wouldn't bring it. \"I know your secret!\" he said.")},
+    {w:"T",t:"Lord, I've heard that the dust of your feet turned a stone into a woman! My boat is only wood. If it turns into a woman too, how will I feed my family?"},
+    {w:"T",t:"So first, let me wash your feet. Then you can get in my boat."},
+    {w:"N",t:"Ram, Sita and Lakshman smile at each other. Kevat isn't really worried about his boat. He just wants the chance to wash the Lord's feet."},
+    {act:"tap",flag:"washed",w:"N",q:"Ram smiles and agrees.",label:"Help Kevat wash Ram's feet",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_AYO,"पद पखारि जलु पान करि आपु सहित परिवार।<br>पितर पारु करि प्रभुहिं पुनि मुदित गयेउ लेइ पार॥","Pad pakhaari jalu paan kari, aapu sahit parivaar. Pitar paaru kari prabhuhin puni, mudit gayeu lei paar.","He washed the Lord's feet and drank that water with all his family, carrying his ancestors across to freedom. Then, full of joy, he took the Lord across the river.")},
+      {w:"N",t:"On the other side, Sita offers Kevat her ring as payment. He folds his hands and refuses."},
+      {w:"T",t:"Lord, we do the same work. I carry people across the Ganga. You carry people across the river of life. When I come to your shore one day, just take me across."},
+      {w:"N",t:"Love doesn't have to be serious all the time. Kevat's love was cheeky, simple and completely sincere."}]}
+ ]},
+ { art:()=>svg(sky("#c8c8d8","#ececf2")+palace()+`<g transform="translate(800 820)"><circle cy="-50" r="70" fill="#ffd36b" opacity=".35" class="pulse"/><path d="M-50 0 Q0 38 50 0Z" fill="#d9622b"/><path class="flick" d="M0 -60 C24 -30 20 0 0 3 C-20 0 -24 -30 0 -60Z" fill="#ffd36b"/></g>`+(S.diya?`<circle cx="800" cy="300" r="140" fill="#fff3b0" opacity=".5" class="pulse"/>`:"")),
+   steps:[
+    {w:"N",t:"In Ayodhya, King Dasharath cannot bear being apart from Ram. Day and night he calls his son's name."},
+    {w:"N",t:()=>RV(REF_AYO,"राम राम कहि राम कहि राम राम कहि राम।<br>तनु परिहरि रघुबर बिरह राउ गए सुरधाम॥","Ram Ram kahi Ram kahi, Ram Ram kahi Ram. Tanu parihari Raghubar birah, raau gae suradhaam.","Saying \"Ram, Ram, Ram\", in the sorrow of being parted from Ram, the king left his body and went to heaven.")},
+    {w:"N",t:"His last words were his son's name. Love stays with us until the very end."},
+    {act:"tap",flag:"diya",w:"N",q:"Let's take a quiet moment for King Dasharath.",label:"Light a diya in his memory",
+     on:()=>[{w:"N",t:"If you're far from someone you love, or missing someone you've lost, be gentle with yourself today. Grief is love that has nowhere to go."}]}
+ ]},
+ { art:()=>svg(sky("#cfe8d0","#eef8f1")+forest()+RAM(620,800,.85,Object.assign({fold:!S.met},EXILE))+person(980,800,.85,Object.assign({id:"B",skin:"#3f6fb8",dress:"#2f8a6a",trim:GOLDC,crown:"jata",mood:S.met?"happy":"sad"},{}))+(S.met?`<circle cx="800" cy="560" r="220" fill="#fff3b0" opacity=".45" class="pulse"/>`:"")),
+   steps:[
+    {w:"N",t:"Bharat had been away at his grandfather's home. He comes back to find his father gone, his brother sent away, and the throne waiting for him."},
+    {w:"B",t:"I don't want a throne that was taken from Ram. I'm going to the forest to bring my brother home."},
+    {w:"N",t:"Bharat walks all the way to Chitrakoot, where Ram, Sita and Lakshman now live. The people of Ayodhya follow him."},
+    {act:"choice",w:"N",q:"If you were Bharat, would you take the throne?",
+     opts:[["Yes, it was given to me","yes"],["No, it belongs to Ram","no"]],
+     on:k=>{S.met=true;return [
+      {w:"N",t:k==="no"?"That's exactly how Bharat felt. He never even sat on it.":"Many people would. But Bharat couldn't. To him, the throne was nothing compared with his brother."},
+      {w:"N",t:"When the brothers meet, Bharat falls at Ram's feet, and Ram lifts him up and holds him close. Everyone watching weeps."},
+      {w:"N",t:()=>RV(REF_AYO,"भरत सरिस को राम सनेही। जगु जप राम राम जप जेही॥","Bharat sarisa ko Ram sanehi, jagu jap Ram, Ram jap jehi.","Who loves Ram as much as Bharat does? The whole world chants Ram's name, and Ram chants Bharat's.")},
+      {w:"R",t:"Bharat, I can't break our father's word. Go home and look after Ayodhya. In fourteen years, I will return."}];}}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+palace()+throne(S.padukas)+person(330,800,.8,{id:"B",skin:"#3f6fb8",dress:"#a0703a",trim:"#6b4423",crown:"jata",fold:true,mood:"happy"})),
+   steps:[
+    {w:"N",t:"Bharat asks Ram for one thing: his padukas, his wooden sandals."},
+    {act:"tap",flag:"padukas",w:"N",q:"Bharat carries the padukas home on his head.",label:"Place the padukas on the throne",
+     on:()=>[
+      {w:"N",t:"For fourteen years, Bharat rules Ayodhya in Ram's name. He lives outside the city like a hermit, and every decision is made before Ram's padukas."},
+      {w:"N",t:"In Ayodhya Kand, everything changed overnight. Ram met it calmly. Sita and Lakshman chose love over comfort. Bharat chose love over power."},
+      {act:"write",w:"N",q:"Make your card. When life suddenly changes my plans, what will I do?",ph:"e.g. Breathe, and look for the good in the new path",
+       ref:REF_AYO,rom:"Nav gayand Raghubeer manu",card:v=>TF("When life changes my plans, like Ram, I will: <strong>{v}</strong>",v),
+       on:()=>[
+        {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Ayodhya Kand. Next comes Aranya Kand: life in the forest."}]}]}
  ]}
 ]}};
 
