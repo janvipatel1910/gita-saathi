@@ -23,7 +23,7 @@ function init(){
 /* ---------- who speaks ---------- */
 const SPEAKERS={
   N:["Story","#1f8a8a"], R:["Ram","#2f5fa8"], S:["Sita","#d9534f"], L:["Lakshman","#b7791f"],
-  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"]
+  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"], Sr:["Surasa","#2f7a5a"], Lk:["Lankini","#5a3a6a"], Vb:["Vibhishan","#c8641e"]
 };
 
 /* ---------- Kand list (only Bal Kand is ready so far) ---------- */
@@ -40,7 +40,7 @@ const KEY=n=>"gr-kand-"+n;
 const kandDone=n=>{try{return localStorage.getItem(KEY(n))==="done";}catch(e){return false;}};
 const READY=()=>Object.keys(KANDS).map(Number);
 const kandsDone=()=>KANDLIST.filter(k=>kandDone(k[0])).length;
-const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand", REF_ARA="Ramcharitmanas · Aranya Kand", REF_KIS="Ramcharitmanas · Kishkindha Kand";
+const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand", REF_ARA="Ramcharitmanas · Aranya Kand", REF_KIS="Ramcharitmanas · Kishkindha Kand", REF_SUN="Ramcharitmanas · Sundar Kand", REF_LAN="Ramcharitmanas · Lanka Kand", REF_UTT="Ramcharitmanas · Uttar Kand";
 
 /* ---------- a Tulsidas line ---------- */
 // ref: where it comes from · dev: Awadhi text · rom: in English letters · mean: our own simple meaning
@@ -133,6 +133,14 @@ const BEAR=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Jm",bear:true,skin:"#4a3a3
 const mountain=()=>`<path d="M-100 700 L300 200 L560 520 L820 150 L1200 600 L1450 320 L1700 700Z" fill="#9a8a7a"/><path d="M300 200 L360 280 L250 290Z M820 150 L880 240 L760 240Z" fill="#f0ece6"/><rect y="680" width="1600" height="220" fill="#7a9a5a"/>`;
 const sea=()=>`<rect y="560" width="1600" height="340" fill="#3a8ac0"/>${[600,680,760,840].map((y,i)=>`<path d="M0 ${y} Q200 ${y-20} 400 ${y} T800 ${y} T1200 ${y} T1600 ${y}" stroke="#8ccbf0" stroke-width="6" fill="none"${i===0?' class="pulse"':''}/>`).join("")}<path d="M0 820 Q400 760 900 800 Q1300 840 1600 800 V900 H0Z" fill="#e3c48a"/>`;
 const rain=()=>Array.from({length:40},(_,i)=>`<line x1="${(i*41)%1600}" y1="${(i*67)%500}" x2="${(i*41)%1600-14}" y2="${(i*67)%500+40}" stroke="#a9c8e8" stroke-width="4" opacity=".8"/>`).join("");
+const VIBHI=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Vb",skin:"#9a6a4a",dress:"#f6eedf",trim:"#e08a24",crown:"mukut",hairColor:"#1a1010",beard:"#1a1010"},o||{}));
+// Ravana: a king with extra heads on each side
+const RAVAN=(x,y,s,o)=>{const k=s*(1);const extra=[-1,1].map(d=>[1,2].map(j=>`<g transform="translate(${d*(40+j*72)} ${j*4})"><circle cy="-290" r="36" fill="#8a5a3a"/><path d="M-30 -330 L-22 -360 L-8 -344 L0 -370 L8 -344 L22 -360 L30 -330Z" fill="${GOLDC}"/></g>`).join("")).join("");
+  return `<g transform="translate(${x} ${y}) scale(${k})">${extra}</g>`+person(x,y,s,Object.assign({id:"X",skin:"#8a5a3a",dress:"#6b2020",trim:GOLDC,crown:"mukut",hairColor:"#1a1010",beard:"#1a1010"},o||{}));};
+const lankaCity=(fire)=>`<rect y="640" width="1600" height="260" fill="${fire?"#8a5a3a":"#3a3060"}"/><g fill="${fire?"#e8a13d":"#c9a227"}">${[200,420,640,900,1150,1380].map((x,i)=>`<rect x="${x-50}" y="${380+i%3*50}" width="100" height="${280-i%3*50}"/><path d="M${x-70} ${390+i%3*50} Q${x} ${270+i%3*50} ${x+70} ${390+i%3*50}Z" fill="${fire?"#f4c430":"#e0b020"}"/>`).join("")}</g>${fire?[260,640,1150,1380].map((x,i)=>`<g transform="translate(${x} ${420+i%2*40})"><circle r="90" fill="#ff8a3a" opacity=".45" class="pulse"/><path class="flick" d="M0 -110 C50 -50 40 10 0 14 C-40 10 -50 -50 0 -110Z" fill="#ffb36b"/></g>`).join(""):""}`;
+const ramHouse=()=>`<rect y="700" width="1600" height="200" fill="#c9b08a"/><g transform="translate(560 800)"><path d="M-260 -300 L0 -460 L260 -300Z" fill="#c45f12"/><rect x="-230" y="-300" width="460" height="300" fill="#f3d9a8"/><rect x="-50" y="-170" width="100" height="170" fill="#8b5a2b"/><g stroke="#2f5fa8" stroke-width="9" fill="none" stroke-linecap="round"><path d="M-170 -260 Q-120 -200 -170 -140"/><line x1="-200" y1="-200" x2="-110" y2="-200"/><path d="M170 -260 Q120 -200 170 -140"/><line x1="200" y1="-200" x2="110" y2="-200"/></g></g>${[230,330,800,900].map(x=>`<g transform="translate(${x} 800)"><rect x="-26" y="-40" width="52" height="40" fill="#c45f12"/><circle cy="-70" r="34" fill="#3e8e4a"/><circle cx="-18" cy="-92" r="20" fill="#4fa35a"/><circle cx="18" cy="-92" r="20" fill="#4fa35a"/></g>`).join("")}`;
+const ashokTree=()=>`<g transform="translate(1150 820)"><rect x="-34" y="-420" width="68" height="420" fill="#7a4e2a"/><circle cy="-470" r="230" fill="#3e8e4a"/><circle cx="-150" cy="-400" r="140" fill="#4fa35a"/><circle cx="150" cy="-400" r="140" fill="#4fa35a"/>${[[-120,-520],[60,-560],[170,-430],[-60,-420],[-190,-380],[100,-480]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="18" fill="#e0453a"/>`).join("")}</g>`;
+const surasa=(small)=>`<g transform="translate(1100 560)"><path d="M-330 340 Q-260 120 -60 110 Q160 100 300 340Z" fill="#2f7a5a"/><circle r="${small?190:170}" fill="#3e9a6a"/><circle cx="-60" cy="-60" r="18" fill="#fff"/><circle cx="60" cy="-60" r="18" fill="#fff"/><circle cx="-56" cy="-56" r="9" fill="${INK}"/><circle cx="56" cy="-56" r="9" fill="${INK}"/>${small?`<path d="M-50 40 q50 40 100 0" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<ellipse cy="60" rx="110" ry="70" fill="#4a1a20"/>`}</g>`;
 const OLDW=(x,y,s,o)=>person(x,y,s,Object.assign({sari:true,hairColor:"#cfcfd6"},o||{}));
 const EXILE={crown:"jata",dress:"#a0703a",trim:"#6b4423"};
 const BOY=(x,y,s,o)=>person(x,y,s,Object.assign({child:true,crown:"mukut",dress:"#f7c948",trim:"#e05a47"},o||{}));
@@ -567,6 +575,120 @@ const KANDS={1:{
        on:()=>[
         {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Kishkindha Kand. Next comes Sundar Kand: Hanuman's great leap to Lanka."}]}]}
  ]}
+]},
+5:{
+  title:"Sundar Kand · Hanuman's Great Leap",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"Hanuman leaps across the ocean to Lanka. He finds Sita, gives her Ram's ring and brings her message back. Then Ravana's own brother, Vibhishan, comes to Ram for shelter, and Ram welcomes him.",
+  talk:"Hanuman always said, \"It was Ram's strength, not mine.\" Who has helped our family do things we couldn't do alone?",
+  scenes:[
+ { art:()=>svg(sky("#bfe3f5","#eef8fc")+sea()+surasa(S.small)+(S.small?`<circle cx="1100" cy="470" r="40" fill="#fff3b0" class="pulse"/>`+HANU(1100,500,.1,{still:true}):HANU(420,520,.55,{mood:"happy"}))),
+   title:"Sundar Kand", sub:"Tulsidas's Ramcharitmanas · Sundar Kand",
+   steps:[
+    {w:"N",t:"Hanuman climbs a mountain by the sea. He remembers Ram, roars \"Jai Shri Ram!\" and leaps."},
+    {w:"N",t:()=>RV(REF_SUN,"जिमि अमोघ रघुपति कर बाना। एही भाँति चला हनुमाना॥","Jimi amogh Raghupati kar baana, ehi bhaanti chala Hanumaana.","Just as Ram's arrow never misses, that is how Hanuman flew.")},
+    {w:"N",t:"Halfway across, a huge serpent-mother called Surasa rises from the sea. The gods have sent her to test him."},
+    {w:"Sr",t:"The gods have given you to me as my food today!"},
+    {w:"Hn",t:()=>RV(REF_SUN,"राम काजु करि फिरि मैं आवौं। सीता कै सुधि प्रभुहि सुनावौं॥","Ram kaaju kari phiri main aavaun, Sita kai sudhi prabhuhi sunaavaun.","Let me finish Ram's work and come back. Let me take news of Sita to my Lord first.")},
+    {w:"N",t:"Surasa won't listen. She opens her mouth wide. Hanuman makes himself bigger, so she opens her mouth even wider. Bigger and wider, again and again."},
+    {act:"choice",w:"N",q:"How should Hanuman get past?",
+     opts:[["Grow even bigger","big"],["Fight her","fight"],["Do something clever","clever"]],
+     on:k=>[{w:"N",t:{big:"That's what Hanuman has been doing, and it isn't working. Let's see what he does next.",fight:"Hanuman could, but Surasa isn't really an enemy. Let's see what he does instead.",clever:"That's exactly what Hanuman does."}[k]},
+      {act:"tap",flag:"small",w:"N",q:"Surasa opens her mouth a hundred yojans wide…",label:"Hanuman becomes tiny",
+       on:()=>[
+        {w:"N",t:()=>RV(REF_SUN,"सत जोजन तेहिं आनन कीन्हा। अति लघु रूप पवनसुत लीन्हा॥","Sat jojan tehin aanan keenha, ati laghu roop pavanasut leenha.","She opened her mouth a hundred yojans wide. Then the son of the wind took a very tiny form.")},
+        {w:"N",t:"Quick as a flash, he flies into her mouth and out again, and bows to her."},
+        {w:"Sr",t:"I was sent to test your strength and your wisdom. You have both. Go and do Ram's work."},
+        {w:"N",t:"Hanuman didn't win by being the biggest. He won by being wise and humble. Sometimes making yourself small is the strongest thing you can do."}]}]}
+ ]},
+ { art:()=>svg(sky("#1e2450","#3a3f78")+lankaCity(false)+person(1050,830,.85,{id:"Lk",sari:true,skin:"#7a5a8a",dress:"#8a4a9a",trim:"#c9a227",hairColor:"#1a1010",mood:S.lk?"happy":"angry",fold:S.lk})+HANU(560,830,S.lk?.55:.3,{mood:"happy"})),
+   steps:[
+    {w:"N",t:"Hanuman lands on a mountain near Lanka. The city is made of gold, with high walls and guards everywhere."},
+    {w:"N",t:"He takes a form as small as a mosquito and, remembering Ram, slips in at night. But Lankini, the guard of the city, catches him."},
+    {w:"Lk",t:"Where do you think you're going? Every thief in Lanka is my food!"},
+    {act:"tap",flag:"lk",w:"N",q:"Hanuman has no time to waste.",label:"Hanuman gives her one blow",
+     on:()=>[
+      {w:"N",t:"Lankini falls, then slowly gets up and folds her hands. Long ago, Lord Brahma told her that when a monkey knocked her down, the end of Ravana's rakshasas would be near."},
+      {w:"Lk",t:()=>RV(REF_SUN,"प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥","Prabisi nagar keeje sab kaaja, hridayan raakhi Kosalapur raaja.","Enter the city and do all your work, keeping the King of Kosal, Shri Ram, in your heart.")},
+      {w:"N",t:"Even the one who stood in his way ended up blessing him. Good work, done with Ram in our heart, can turn obstacles into blessings."}]}
+ ]},
+ { art:()=>svg(sky(S.meet?"#ffd9a8":"#2a3060",S.meet?"#fff3dc":"#4a4f88")+ramHouse()+VIBHI(1000,830,.8,{fold:true,mood:"happy"})+(S.meet?HANU(620,830,.7,{mood:"happy"}):"")),
+   steps:[
+    {w:"N",t:"Hanuman searches palace after palace. He even sees Ravana asleep, but there is no Sita."},
+    {w:"N",t:"Then he sees something surprising in this city of rakshasas: a house marked with Ram's bow and arrows, with tulsi plants growing outside."},
+    {w:"N",t:()=>RV(REF_SUN,"रामायुध अंकित गृह सोभा बरनि न जाइ।","Raamaayudh ankit grih sobha barani na jaai.","A house marked with Ram's weapons: its beauty cannot be described.")},
+    {w:"N",t:"At dawn, a rakshasa wakes up there, saying \"Ram, Ram\". This is Vibhishan, Ravana's younger brother."},
+    {act:"tap",flag:"meet",w:"N",q:"Hanuman takes the form of a brahmin.",label:"Hanuman goes to meet him",
+     on:()=>[
+      {w:"Vb",t:"I live here like a tongue between the teeth, always careful. I know Ram's name, but I've never seen him."},
+      {w:"Vb",t:()=>RV(REF_SUN,"तात कबहुँ मोहि जानि अनाथा। करिहहिं कृपा भानुकुल नाथा॥","Taat kabahun mohi jaani anaatha, karihahin kripa bhaanukul naatha.","My friend, will the Lord of the Sun dynasty ever see how alone I am, and be kind to me?")},
+      {w:"Hn",t:"Ram loves everyone who loves him, Vibhishan. Look at me: just a monkey, and still he holds me close."},
+      {w:"N",t:"Vibhishan tells Hanuman where Sita is: in the Ashok garden."},
+      {act:"choice",w:"N",q:"Have you ever felt like the only one who thinks differently in a group?",
+       opts:[["Yes, at school or work","yes"],["Sometimes, in the family","family"],["Not really","no"]],
+       on:k=>[{w:"N",t:{yes:"Vibhishan felt that every day. Holding on to what is right, quietly and kindly, takes great courage.",family:"That can be the hardest place to feel it. Vibhishan stayed gentle and kept his faith, and in time his way became clear.",no:"Then you're lucky. If a friend ever feels that way, you can be their Hanuman."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky("#cfe8d0","#eef8ee")+forest("#7cc576","#5aa85a")+ashokTree()+SITA(760,830,.8,{dress:"#f6eedf",trim:"#c9a227",mood:S.ring?"happy":"sad",fold:!S.ring})+(S.ring?`<circle cx="900" cy="640" r="70" fill="#fff3b0" opacity=".6" class="pulse"/><circle cx="900" cy="640" r="26" fill="none" stroke="${GOLDC}" stroke-width="9"/>`:"")+HANU(1180,380,.32,{mood:"happy"})),
+   steps:[
+    {w:"N",t:"In the Ashok garden, Sita sits under a tree, thin and sad, repeating Ram's name. Rakshasi guards are all around her."},
+    {w:"N",t:"Hanuman hides in the branches. Ravana comes and tries to frighten Sita into marrying him. She won't even look at him. She holds a blade of grass between them and speaks to the grass, not to him."},
+    {w:"N",t:"Ravana gives her one month and leaves in anger. Then a kind old rakshasi named Trijata tells the others about a dream: a monkey had set Lanka on fire. \"Be kind to Sita,\" she says."},
+    {w:"S",t:"Ashok tree, your name means \"without sorrow\". Please make your name true, and take my sorrow away."},
+    {act:"tap",flag:"ring",w:"N",q:"Hanuman knows this is the moment.",label:"Hanuman drops Ram's ring",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_SUN,"तब देखी मुद्रिका मनोहर। राम नाम अंकित अति सुंदर॥","Tab dekhi mudrika manohar, Ram naam ankit ati sundar.","Then she saw the lovely ring, beautifully engraved with Ram's name.")},
+      {w:"N",t:"Sita can't believe it. Hanuman climbs down, folds his hands and tells her everything: how Ram misses her, and how he will come for her soon."}]}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+forest("#7cc576","#5aa85a")+ashokTree()+SITA(620,830,.8,{dress:"#f6eedf",trim:"#c9a227",bless:S.big})+(S.big?`<circle cx="1050" cy="560" r="260" fill="#fff3b0" opacity=".4" class="pulse"/>`+HANU(1050,830,1.05,{mood:"happy"}):HANU(1000,830,.5,{fold:true,mood:"happy"}))),
+   steps:[
+    {w:"S",t:"My child, the rakshasas are so huge and so strong. How will monkeys and bears ever beat them?"},
+    {act:"tap",flag:"big",w:"N",q:"Hanuman wants to give her courage.",label:"Hanuman shows his true size",
+     on:()=>[
+      {w:"N",t:"For a moment, Hanuman becomes as big as a golden mountain. Then he becomes small again."},
+      {w:"N",t:"Sita's heart fills with hope, and she blesses him:"},
+      {w:"S",t:()=>RV(REF_SUN,"अजर अमर गुननिधि सुत होहू। करहुँ बहुत रघुनायक छोहू॥","Ajar amar gunanidhi sut hohu, karahun bahut Raghunaayak chhohu.","My child, may you never grow old and never die. May you be full of every good quality, and may Ram always love you dearly.")},
+      {w:"N",t:"Many people believe this is why Hanuman is still with us today, wherever Ram's name is sung."},
+      {act:"choice",w:"N",q:"Who would you like to bless today?",
+       opts:[["My children","kids"],["My parents","parents"],["A friend","friend"],["Someone far away","far"]],
+       on:k=>[{w:"N",t:{kids:"Then bless them tonight, out loud. Children remember the blessings they hear.",parents:"Then call them, or touch their feet next time you see them. Blessings flow both ways.",friend:"Send them a message today. A blessing is just love put into words.",far:"Distance can't stop a blessing. Sita blessed Hanuman from a prison garden."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky(S.fire?"#ffb36b":"#d8c8e0",S.fire?"#ffe0b0":"#f0eaf4")+(S.fire?lankaCity(true)+HANU(800,420,.6,{mood:"happy"}):palace()+RAVAN(1100,820,.85,{mood:"angry"})+HANU(520,820,.75,{mood:"happy"}))),
+   steps:[
+    {w:"N",t:"Before leaving, Hanuman wants to see how strong Ravana's army is. He eats fruit in the garden and fights off the guards who attack him. At last, Ravana's son Indrajit ties him up and brings him to court."},
+    {w:"Hn",t:()=>RV(REF_SUN,"मोहि न कछु बाँधे कर लाजा। कीन्ह चहौं निज प्रभु कर काजा॥","Mohi na kachhu baandhe kar laaja, keenh chahaun nij prabhu kar kaaja.","I'm not ashamed of being tied up. I only want to do my Lord's work.")},
+    {w:"Hn",t:"Ravana, give Sita back to Ram. He forgives anyone who turns to him."},
+    {w:"Hn",t:()=>RV(REF_SUN,"राम बिमुख संपति प्रभुताई। जाइ रही पाई बिनु पाई॥","Ram bimukh sampati prabhutaai, jaai rahi paai binu paai.","Wealth and power that turn away from Ram slip away. Having them is like never having had them at all.")},
+    {w:"X",t:"How dare a monkey teach me! Set his tail on fire!"},
+    {act:"tap",flag:"fire",w:"N",q:"The guards wrap Hanuman's tail in cloth and oil, and light it.",label:"Hanuman leaps with his burning tail",
+     on:()=>[
+      {w:"N",t:"The fire doesn't hurt Hanuman. He jumps from roof to roof, and golden Lanka begins to burn. Only Vibhishan's house is left untouched."},
+      {w:"N",t:"Then he cools his tail in the sea and goes back to Sita. She gives him her hair jewel, the chudamani, to take to Ram."}]}
+ ]},
+ { art:()=>svg(sky("#ffe3b0","#fff6e6")+mountain()+RAM(620,830,.85,Object.assign({bless:true},EXILE))+HANU(900,830,.75,{fold:true,mood:"happy"})+[1150,1300,1450].map((x,i)=>VANAR(x,840,.5,{crown:"",dress:["#2f8a6a","#e05a47","#7a4fb0"][i]})).join("")),
+   steps:[
+    {w:"N",t:"Hanuman flies back. The monkeys dance with joy. He gives Ram the chudamani and Sita's message."},
+    {w:"R",t:()=>RV(REF_SUN,"सुनु कपि तोहि समान उपकारी। नहिं कोउ सुर नर मुनि तनुधारी॥","Sunu kapi tohi samaan upakaari, nahin kou sur nar muni tanudhaari.","Listen, Hanuman: no god, human or sage has ever done as much good for me as you.")},
+    {w:"N",t:"Ram can't think how to repay him. He holds Hanuman to his heart. And Hanuman says:"},
+    {w:"Hn",t:()=>RV(REF_SUN,"सो सब तव प्रताप रघुराई। नाथ न कछु मोरि प्रभुताई॥","So sab tav prataap Raghuraai, naath na kachhu mori prabhutaai.","All of that was your power, Lord. None of it was my own greatness.")},
+    {act:"choice",w:"N",q:"When someone praises you for something you did, what do you usually say?",
+     opts:[["Thank you, I worked hard","worked"],["It was nothing","nothing"],["I had a lot of help","help"]],
+     on:k=>[{w:"N",t:{worked:"That's honest, and hard work deserves to be seen. Hanuman adds one more thing: he remembers who made it possible.",nothing:"Hanuman didn't say it was nothing. He said it was Ram's strength. Humility isn't hiding your work; it's remembering who helped.",help:"That's Hanuman's way. Remembering who helped us keeps our hearts soft."}[k]}]}
+ ]},
+ { art:()=>svg(sky("#bfe3f5","#eef8fc")+sea()+RAM(560,820,.85,Object.assign({bless:S.welcome},EXILE))+VANAR(300,820,.7,{id:"Su"})+VIBHI(S.welcome?820:1150,820,.8,{fold:true,mood:S.welcome?"happy":"sad"})+(S.welcome?`<circle cx="690" cy="560" r="230" fill="#fff3b0" opacity=".35" class="pulse"/>`:"")),
+   steps:[
+    {w:"N",t:"In Lanka, Vibhishan begs Ravana to return Sita. Ravana kicks him out of the court. So Vibhishan crosses the sea to come to Ram."},
+    {w:"Su",t:"Lord, he's Ravana's brother! He might be a spy."},
+    {w:"R",t:()=>RV(REF_SUN,"कोटि बिप्र बध लागहिं जाहू। आए सरन तजौं नहिं ताहू॥","Koti bipra badh laagahin jaahu, aae saran tajaun nahin taahu.","Even if someone has done the worst wrongs imaginable, if they come to me for shelter, I will not turn them away.")},
+    {act:"tap",flag:"welcome",w:"N",q:"Vibhishan waits, hands folded.",label:"Ram welcomes Vibhishan",
+     on:()=>[
+      {w:"N",t:"Ram hugs Vibhishan and calls him \"King of Lanka\", before the battle has even begun."},
+      {w:"N",t:"Then Ram prays to the ocean for three days to let his army cross. When the ocean doesn't answer, Ram lifts his bow. The ocean god appears at once and tells him about Nal and Neel, two monkeys who can build a bridge."},
+      {act:"write",w:"N",q:"Make your card. Like Ram, who could I welcome with an open heart?",ph:"e.g. My new neighbour, or someone I argued with",
+       ref:REF_SUN,rom:"Aae saran tajaun nahin taahu",card:v=>TF("Like Ram, I will welcome: <strong>{v}</strong>",v),
+       on:()=>[
+        {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Sundar Kand. Next comes Lanka Kand: the bridge, and the battle for Sita."}]}]}
+ ]}
 ]}};
 
 /* ---------- screens ---------- */
@@ -718,7 +840,7 @@ const ANSWERS=[
   ans:"A favourable answer. Traditionally, this means your wish will be fulfilled. Go ahead with faith."},
  {kand:"Sundar Kand",tone:"yes",dev:"प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",rom:"Prabisi nagar keeje sab kaaja, hridayan raakhi Kosalapur raaja.",
   mean:"Enter the city and do all your work, keeping the King of Kosal, Shri Ram, in your heart.",
-  who:"Hanuman's thought as he enters Lanka.",
+  who:"Lankini's blessing to Hanuman as he enters Lanka.",
   ans:"A favourable answer. Traditionally, this means: begin your work, remembering Shri Ram, and it will go well."},
  {kand:"Bal Kand",tone:"no",dev:"उघरहिं अंत न होइ निबाहू। कालनेमि जिमि रावन राहू॥",rom:"Ugharahin ant na hoi nibaahu, Kaalanemi jimi Raavan Raahu.",
   mean:"In the end, deception is always uncovered and cannot last, like Kalanemi, Ravana and Rahu.",
@@ -737,8 +859,8 @@ const ANSWERS=[
   who:"Tulsidas, praising the company of saints.",
   ans:"A favourable answer. Traditionally, this means the work will succeed. Good company and good advice will help you."},
  {kand:"Sundar Kand",tone:"yes",dev:"गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥",rom:"Garal sudha ripu karahin mitaai, gopad sindhu anal sitalaai.",
-  mean:"For one who holds Ram in their heart, poison becomes nectar, enemies become friends, the ocean becomes as small as a cow's hoofprint, and fire turns cool.",
-  who:"Hanuman's blessing as he enters Lanka.",
+  mean:"For the one Shri Ram looks on with grace, poison becomes nectar, enemies become friends, the ocean becomes as small as a cow's hoofprint, and fire turns cool.",
+  who:"Lankini's words to Hanuman as he enters Lanka.",
   ans:"A very favourable answer. Traditionally, this means even the obstacles will become easy. Go ahead with Shri Ram in your heart."},
  {kand:"Lanka Kand",tone:"no",dev:"बरुन कुबेर सुरेस समीरा। रन सन्मुख धरि काहुँ न धीरा॥",rom:"Barun Kuber Sures sameera, ran sanmukh dhari kaahun na dheera.",
   mean:"Varun, Kuber, Indra and the wind god: none of them could stand firm when facing him in battle.",
@@ -801,7 +923,7 @@ function shalaka(){
 /* ---------- used by the home page ---------- */
 window.Ramayan={
   open:kandList,
-  play:n=>kandStory(n),
+  play:(n,at)=>kandStory(n,at),
   ask:()=>shalaka(),
   next:()=>READY().find(n=>!kandDone(n))||null,
   done:kandsDone,
