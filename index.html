@@ -274,6 +274,15 @@ label.tts{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:.9
 .stage.talking .chr.spk .mo{animation:mouthO .36s steps(1) infinite}
 .stage.talking .chr.spk .mc{animation:mouthC .36s steps(1) infinite}
 .ch:disabled{opacity:.55;cursor:default}
+.shgrid{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin:14px 0;background:#e8d9b8;padding:3px;border-radius:10px;max-width:640px}
+.shc{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:4px;background:#fffaf0;color:#3a2a1a;font-size:clamp(9px,2.6vw,17px);line-height:1;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.shc:hover,.shc:focus-visible{background:#ffe9b8;outline:2px solid #d2691e}
+.shc.hit{background:#f4c430;color:#3a1a00;font-weight:700}
+.shc.start{background:#d2691e;color:#fff;transform:scale(1.15)}
+.shsteps{margin:6px 0 12px 1.2em;padding:0}.shsteps li{margin:4px 0}
+.askram{display:block;width:100%;margin:16px 0 6px;background:#d2691e;color:#fff;font-size:1.05em}
+.askram small{display:block;font-weight:400;opacity:.9}
+.shtone{display:inline-block;color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
 .ramtag{margin:0;color:#b5541a;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .chlist{display:flex;flex-direction:column;gap:8px}
 .ch{display:grid;grid-template-columns:3.2em 1fr auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;text-align:left;font:inherit;color:var(--ink)}
@@ -1156,7 +1165,7 @@ function mainHome(msg){
   document.getElementById("askIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.getElementById("askForm").requestSubmit();}});
   document.getElementById("goGita").onclick=()=>chapters();
   document.getElementById("goNext").onclick=()=>nx?storyOne(nx):chapters();
-  {const gr=document.getElementById("goRam"); if(gr){gr.onclick=()=>window.Ramayan.open(); document.getElementById("goRamNext").onclick=()=>{const n=window.Ramayan.next(); n?window.Ramayan.play(n):window.Ramayan.open();};}}
+  {const gr=document.getElementById("goRam"); if(gr){gr.onclick=()=>window.Ramayan.open(); document.getElementById("goAskRam").onclick=()=>window.Ramayan.ask(); document.getElementById("goRamNext").onclick=()=>{const n=window.Ramayan.next(); n?window.Ramayan.play(n):window.Ramayan.open();};}}
   bindToday(); bindFamily(); {const ga=document.getElementById("goAccount"); if(ga) ga.onclick=()=>account();} document.getElementById("goDiary").onclick=()=>diary();
   window.scrollTo(0,0);
 }
@@ -1167,7 +1176,8 @@ function ramDoor(){
   return `<div class="door gita ramayan"><button type="button" id="goRam" class="doorbtn"><span class="k">${T("The Ramayan Story")}</span><span class="d">${T("Tulsidas's Ramcharitmanas, Kand by Kand, as a story you take part in.")}</span></button>
      <div class="prog" role="img" aria-label="${T(`${d} of 7 Kands done`)}"><i style="width:${d/7*100}%"></i></div>
      <span class="p">${T(`${d} of 7 Kands done`)} · ${T(`${R.ready()} of 7 ready so far`)}</span>
-     <button type="button" id="goRamNext" class="cont">▶ ${cont}</button></div>`;
+     <button type="button" id="goRamNext" class="cont">▶ ${cont}</button>
+     <button type="button" id="goAskRam" class="cont">🙏 ${T("Ask Shri Ram")}</button></div>`;
 }
 function chapters(){
   stopVoice();
@@ -2223,7 +2233,7 @@ startScene(0);
 
 (function(){const b=document.createElement("button");b.type="button";b.id="soundBtn";b.className="soundbtn";b.onclick=()=>Sound.toggle();document.body.appendChild(b);Sound.paint();})();
 // Helpers the Ramayan section (ramayan.js) uses.
-window.GG={T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang,lang:()=>LANG,fam:()=>FAM};
+window.GG={T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang,CRISIS,lang:()=>LANG,fam:()=>FAM};
 mainHome();
 })();
 </script>

@@ -578,10 +578,12 @@ function kandList(){
    <h1>${T("The Ramayan Story")}</h1><p class="lead">${T("Tulsidas's Ramcharitmanas, Kand by Kand. Each one is a story where you make choices and keep a card at the end.")}</p>
    <div class="chlist">${KANDLIST.map(([n,name,about])=>{const ok=ready.includes(n),d=kandDone(n);
      return `<button class="ch${ok?" open":""}${d?" done":""}" type="button" data-k="${n}"${ok?"":" disabled aria-disabled=\"true\""}><span class="n">${n}</span><span class="t"><b>${T(about)}</b><i>${T(name)}</i></span><span class="s">${T(!ok?"Coming soon":d?"Play again":"Play")}</span></button>`;}).join("")}</div>
+   <button type="button" id="goAsk" class="askram">🙏 ${T("Ask Shri Ram")} <small>${T("Ram Shalaka Prashnavali")}</small></button>
    <p class="tiny">${T("Stories are retold in simple words. Tulsidas's own lines are always shown with the Kand they come from.")}</p>
    ${HOME_HELP_()}`;
   document.getElementById("toHome").onclick=()=>mainHome();
   bindLang(kandList);
+  document.getElementById("goAsk").onclick=()=>shalaka();
   app.querySelectorAll(".ch[data-k]").forEach(b=>{if(!b.disabled) b.onclick=()=>kandStory(+b.dataset.k);});
   window.scrollTo(0,0);
 }
@@ -703,10 +705,104 @@ function kandStory(N,startAt){
   startScene(Math.min(startAt||0,scenes.length-1));
 }
 
+
+/* ---------- Shri Ram Shalaka Prashnavali ("Ask Shri Ram") ----------
+   The 15 x 15 grid printed at the start of the Gita Press Ramcharitmanas. Reading every 9th square
+   from any square spells one of 9 chaupais. Grid checked: all 9 readings spell their chaupai exactly
+   (two independent open-source copies agree; the cleaner one is used). */
+const SHALAKA=["सु", "प्र", "उ", "बि", "हो", "मु", "ग", "ब", "सु", "नु", "बि", "घ", "धि", "इ", "द", "र", "रु", "फ", "सि", "सि", "रहिं", "बस", "हि", "मं", "ल", "न", "ल", "य", "न", "अं", "सुज", "सो", "ग", "सु", "कु", "म", "स", "ग", "त", "न", "इ", "ल", "धा", "बे", "नो", "त्य", "र", "न", "कु", "जो", "म", "रि", "र", "र", "अ", "की", "हो", "सं", "रा", "य", "पु", "सु", "थ", "सी", "जे", "इ", "ग", "म", "सं", "क", "रे", "हो", "स", "स", "नि", "त", "र", "त", "र", "स", "हुँ", "ह", "ब", "ब", "प", "चि", "स", "हिं", "स", "तु", "म", "का", "ा", "र", "र", "म", "मि", "मी", "म्हा", "ा", "जा", "हू", "हीं", "ा", "ा", "ता", "रा", "रे", "री", "हृ", "का", "फ", "खा", "जू", "ई", "र", "रा", "पू", "द", "ल", "नि", "को", "जो", "गो", "न", "मु", "जि", "यँ", "ने", "मनि", "क", "ज", "प", "स", "ल", "हि", "रा", "मि", "स", "रि", "ग", "द", "न्मु", "ख", "म", "खि", "जि", "म", "त", "जं", "सिं", "ख", "नु", "न", "को", "मि", "निज", "र्क", "ग", "धु", "ध", "सु", "का", "स", "र", "गु", "ब", "म", "अ", "रि", "नि", "म", "ल", "ा", "न", "ढ़", "ती", "न", "क", "भ", "ना", "पु", "व", "अ", "ा", "र", "ल", "ा", "ए", "तु", "र", "न", "नु", "वै", "थ", "सि", "हुँ", "सु", "म्ह", "रा", "र", "स", "स", "र", "त", "न", "ख", "ा", "ज", "ा", "र", "ा", "ा", "ला", "धी", "ा", "री", "ा", "हू", "हीं", "खा", "जू", "ई", "रा", "रे"];
+const ANSWERS=[
+ {kand:"Bal Kand",tone:"yes",dev:"सुनु सिय सत्य असीस हमारी। पूजिहि मन कामना तुम्हारी॥",rom:"Sunu Siya satya asees hamaari, poojihi man kaamana tumhaari.",
+  mean:"Listen, Sita: my blessing is true. The wish of your heart will be fulfilled.",
+  who:"Mother Gauri's blessing to Sita in the flower garden.",
+  ans:"A favourable answer. Traditionally, this means your wish will be fulfilled. Go ahead with faith."},
+ {kand:"Sundar Kand",tone:"yes",dev:"प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",rom:"Prabisi nagar keeje sab kaaja, hridayan raakhi Kosalapur raaja.",
+  mean:"Enter the city and do all your work, keeping the King of Kosal, Shri Ram, in your heart.",
+  who:"Hanuman's thought as he enters Lanka.",
+  ans:"A favourable answer. Traditionally, this means: begin your work, remembering Shri Ram, and it will go well."},
+ {kand:"Bal Kand",tone:"no",dev:"उघरहिं अंत न होइ निबाहू। कालनेमि जिमि रावन राहू॥",rom:"Ugharahin ant na hoi nibaahu, Kaalanemi jimi Raavan Raahu.",
+  mean:"In the end, deception is always uncovered and cannot last, like Kalanemi, Ravana and Rahu.",
+  who:"Tulsidas, on how falsehood never lasts.",
+  ans:"Not a favourable answer for now. Traditionally, this means the work may not succeed. Pause, think again, and make sure everything about it is honest."},
+ {kand:"Bal Kand",tone:"care",dev:"बिधि बस सुजन कुसंगत परहीं। फनि मनि सम निज गुन अनुसरहीं॥",rom:"Bidhi bas sujan kusangat parahin, phani mani sam nij gun anusarahin.",
+  mean:"By fate, good people sometimes fall into bad company. But like the jewel on a cobra's head, they keep their own goodness.",
+  who:"Tulsidas, on good people in difficult company.",
+  ans:"A call for care. Traditionally, this means: watch the people and influences around this matter. Stay true to yourself, and the outcome is uncertain."},
+ {kand:"Bal Kand",tone:"wait",dev:"होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥",rom:"Hoihi soi jo Ram rachi raakha, ko kari tark badhaavai saakha.",
+  mean:"Whatever Ram has planned will happen. Why keep growing the branches of argument?",
+  who:"Lord Shiva's words, when Sati doubted Ram.",
+  ans:"An uncertain answer. Traditionally, this means: do your best, then leave the result in God's hands, and stop going round in circles about it."},
+ {kand:"Bal Kand",tone:"yes",dev:"मुद मंगलमय संत समाजू। जो जग जंगम तीरथराजू॥",rom:"Mud mangalamay sant samaaju, jo jag jangam teerath-raaju.",
+  mean:"The company of good and holy people is full of joy and blessings. It is like the king of pilgrimages, moving through the world.",
+  who:"Tulsidas, praising the company of saints.",
+  ans:"A favourable answer. Traditionally, this means the work will succeed. Good company and good advice will help you."},
+ {kand:"Sundar Kand",tone:"yes",dev:"गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥",rom:"Garal sudha ripu karahin mitaai, gopad sindhu anal sitalaai.",
+  mean:"For one who holds Ram in their heart, poison becomes nectar, enemies become friends, the ocean becomes as small as a cow's hoofprint, and fire turns cool.",
+  who:"Hanuman's blessing as he enters Lanka.",
+  ans:"A very favourable answer. Traditionally, this means even the obstacles will become easy. Go ahead with Shri Ram in your heart."},
+ {kand:"Lanka Kand",tone:"no",dev:"बरुन कुबेर सुरेस समीरा। रन सन्मुख धरि काहुँ न धीरा॥",rom:"Barun Kuber Sures sameera, ran sanmukh dhari kaahun na dheera.",
+  mean:"Varun, Kuber, Indra and the wind god: none of them could stand firm when facing him in battle.",
+  who:"A line about a warrior whom even the gods could not face.",
+  ans:"Not a favourable answer for now. Traditionally, this means success is doubtful at the moment. It may be wiser to wait, or to find another way."},
+ {kand:"Bal Kand",tone:"yes",dev:"सुफल मनोरथ होहुँ तुम्हारे। रामु लखनु सुनि भए सुखारे॥",rom:"Suphal manorath hohun tumhaare, Raamu Lakhanu suni bhae sukhaare.",
+  mean:"\"May all your wishes bear fruit.\" Hearing this blessing, Ram and Lakshman were filled with joy.",
+  who:"The sage Vishwamitra's blessing.",
+  ans:"A very favourable answer. Traditionally, this means your wish will be fulfilled."}
+];
+const TONE={yes:["Favourable","#2f8a6a"],no:["Not now","#b03a2e"],care:["Be careful","#b7791f"],wait:["Leave it to God","#7a4fb0"]};
+
+function shalaka(){
+  init(); stopVoice();
+  app.innerHTML=`<div class="controls"><button class="ghost" id="toKands" type="button">${T("‹ Ramayan")}</button><span class="spacer"></span>${langBar()}</div>
+   <h1>${T("Ask Shri Ram")}</h1>
+   <p class="lead">${T("The Shri Ram Shalaka Prashnavali, from the Ramcharitmanas. For generations, families have used this grid to ask Shri Ram for guidance.")}</p>
+   <ol class="shsteps"><li>${T("Sit quietly and remember Shri Ram.")}</li><li>${T("Think of one clear question. You can type it below if you like. It isn't saved anywhere.")}</li><li>${T("Close your eyes, say \"Jai Shri Ram\", and touch any square.")}</li></ol>
+   <div class="field"><input id="shQ" type="text" maxlength="120" placeholder="${esc(T("My question (optional)"))}" aria-label="${T("My question (optional)")}"></div>
+   <div class="shgrid" id="shGrid" role="grid" aria-label="${T("Ram Shalaka grid")}">${SHALAKA.map((c,i)=>`<button type="button" class="shc" data-i="${i}" aria-label="${T("Square")} ${i+1}">${SCR(c)}</button>`).join("")}</div>
+   <div id="shOut" aria-live="polite"></div>
+   <p class="tiny">${T("This is a devotional tradition for reflection and comfort. For decisions about health, money or the law, please also take proper advice. Tradition says to ask one question a day, with a calm heart.")}</p>
+   ${HOME_HELP_()}`;
+  bindLang(shalaka);
+  document.getElementById("toKands").onclick=()=>kandList();
+  const cells=[...app.querySelectorAll(".shc")], out=document.getElementById("shOut");
+  let busy=false;
+  cells.forEach(b=>b.onclick=()=>{
+    if(busy) return;
+    const q=document.getElementById("shQ").value||"";
+    if(window.GG.CRISIS&&window.GG.CRISIS.test(q)){
+      out.innerHTML=`<div class="help crisis"><strong>${T("It sounds like you are going through something very painful. You don't have to face this alone.")}</strong><br>${T("Please talk to someone now. In the UK, call Samaritans free on <strong>116 123</strong>, any time. In India, call Tele-MANAS on <strong>14416</strong>. If you are in danger, call 999 (UK) or 112 (India).")}</div>`;
+      out.scrollIntoView({behavior:"smooth",block:"center"}); return;
+    }
+    busy=true; cells.forEach(c=>c.classList.remove("hit","start")); out.innerHTML="";
+    const start=+b.dataset.i, r=start%9, A=ANSWERS[r];
+    const path=[]; for(let k=0;k<25;k++) path.push((start+9*k)%225);
+    b.classList.add("start"); Sound.chime();
+    path.forEach((idx,k)=>setTimeout(()=>{cells[idx].classList.add("hit"); if(k===24){busy=false; show(A,q);}},120*k));
+  });
+  function show(A,q){
+    const tone=TONE[A.tone];
+    out.innerHTML=`<div class="answer shans">
+      ${q?`<blockquote class="said"><span>${T("Your question:")}</span> ${esc(q)}</blockquote>`:""}
+      <p class="tiny ramtag">${T("Shri Ram's answer")}</p>
+      <span class="verse"><span class="ref">${T("Ramcharitmanas · "+A.kand)}</span><span class="dev" lang="awa">${SCR(A.dev)}</span>${LG()==="en"?`<span class="rom">${A.rom}</span>`:""}<span class="mean">${T(A.mean)}</span></span>
+      <p class="tiny">${T(A.who)}</p>
+      <p><span class="shtone" style="background:${tone[1]}">${T(tone[0])}</span></p>
+      <p>${T(A.ans)}</p>
+      <div class="act"><button type="button" id="shSave" class="opt">${T("Save to my diary")}</button><button type="button" id="shAgain" class="ghost">${T("Clear the grid")}</button></div>
+    </div>`;
+    bilVerses(out);
+    document.getElementById("shSave").onclick=function(){addCard({ref:"Ramcharitmanas · "+A.kand,html:`${A.dev}<br><strong>${T(A.ans)}</strong>`});Sound.card();this.textContent=T("Saved");this.disabled=true;};
+    document.getElementById("shAgain").onclick=()=>{cells.forEach(c=>c.classList.remove("hit","start"));out.innerHTML="";window.scrollTo({top:0,behavior:"smooth"});};
+    out.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  window.scrollTo(0,0);
+}
+
 /* ---------- used by the home page ---------- */
 window.Ramayan={
   open:kandList,
   play:n=>kandStory(n),
+  ask:()=>shalaka(),
   next:()=>READY().find(n=>!kandDone(n))||null,
   done:kandsDone,
   total:KANDLIST.length,
