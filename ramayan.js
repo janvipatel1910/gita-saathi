@@ -23,7 +23,7 @@ function init(){
 /* ---------- who speaks ---------- */
 const SPEAKERS={
   N:["Story","#1f8a8a"], R:["Ram","#2f5fa8"], S:["Sita","#d9534f"], L:["Lakshman","#b7791f"],
-  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"]
+  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"]
 };
 
 /* ---------- Kand list (only Bal Kand is ready so far) ---------- */
@@ -40,7 +40,7 @@ const KEY=n=>"gr-kand-"+n;
 const kandDone=n=>{try{return localStorage.getItem(KEY(n))==="done";}catch(e){return false;}};
 const READY=()=>Object.keys(KANDS).map(Number);
 const kandsDone=()=>KANDLIST.filter(k=>kandDone(k[0])).length;
-const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand", REF_ARA="Ramcharitmanas · Aranya Kand";
+const REF_BAL="Ramcharitmanas · Bal Kand", REF_AYO="Ramcharitmanas · Ayodhya Kand", REF_ARA="Ramcharitmanas · Aranya Kand", REF_KIS="Ramcharitmanas · Kishkindha Kand";
 
 /* ---------- a Tulsidas line ---------- */
 // ref: where it comes from · dev: Awadhi text · rom: in English letters · mean: our own simple meaning
@@ -90,9 +90,13 @@ function person(x,y,s,o){
   const beard=o.beard?`<path d="M-48 -280 Q-40 -200 0 -186 Q40 -200 48 -280 Q30 -250 0 -250 Q-30 -250 -48 -280Z" fill="${o.beard}"/>`:"";
   const bow=o.bow?`<path d="M96 -330 Q160 -220 96 -110" fill="none" stroke="#8b4a1c" stroke-width="10" stroke-linecap="round"/><line x1="96" y1="-330" x2="96" y2="-110" stroke="#5a3a20" stroke-width="2"/>`:"";
   const axe=o.axe?`<line x1="80" y1="-60" x2="96" y2="-330" stroke="#6b4423" stroke-width="10" stroke-linecap="round"/><path d="M96 -330 Q150 -330 150 -270 Q120 -290 92 -280Z" fill="#9aa4b1" stroke="#5f6773" stroke-width="3"/>`:"";
+  const tail=o.vanar?`<path d="M30 -40 Q140 -20 130 -150 Q125 -210 170 -230" stroke="${skin}" stroke-width="16" fill="none" stroke-linecap="round"/>`:"";
+  const ears=o.bear?`<circle cx="-46" cy="-338" r="20" fill="${skin}"/><circle cx="46" cy="-338" r="20" fill="${skin}"/>`:(o.vanar?`<circle cx="-58" cy="-292" r="16" fill="${skin}"/><circle cx="58" cy="-292" r="16" fill="${skin}"/>`:"");
+  const muzzle=(o.vanar||o.bear)?`<ellipse cy="-262" rx="34" ry="26" fill="${o.muzzle||"#f2c79a"}" opacity=".9"/>`:"";
+  if(o.vanar||o.bear) head=ears+head+muzzle;
   return `<g class="chr${o.id?" chr-"+o.id:""}" data-id="${o.id||""}" transform="translate(${x} ${y}) scale(${s*(o.child?.7:1)})"><g class="${o.still?"":"breathe"}">
    ${o.glow?`<circle cy="-220" r="210" fill="#fff3b0" class="pulse"/>`:""}
-   ${hairBack}${bow}${axe}${body}${torso}${arm(-1)}${arm(1)}${head}${face(o.mood||"happy")}${beard}
+   ${tail}${hairBack}${bow}${axe}${body}${torso}${arm(-1)}${arm(1)}${head}${face(o.mood||"happy")}${beard}
   </g></g>`;
 }
 const RAM=(x,y,s,o)=>person(x,y,s,Object.assign({id:"R",skin:"#3566b0",dress:"#f7c948",trim:"#e05a47",crown:"mukut",bow:true},o||{}));
@@ -123,6 +127,12 @@ const deer=(x,y)=>`<g transform="translate(${x} ${y})"><g class="breathe"><ellip
 const bird=(x,y,s,down)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${down?"M-40 0 Q-180 40 -240 10":"M-40 -10 Q-160 -160 -260 -120"}" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>${down?"":`<path d="M40 -10 Q160 -160 260 -120" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>`}<ellipse rx="80" ry="60" fill="#8b5a2b"/><circle cx="70" cy="-60" r="40" fill="#e6e6ec"/><path d="M100 -60 l40 12 l-40 10Z" fill="#f4c430"/><circle cx="80" cy="-68" r="7" fill="${INK}"/>${down?`<path d="M64 -80 q16 -10 32 0" stroke="${INK}" stroke-width="5" fill="none"/>`:""}</g>`;
 const chariot=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-200 0 Q0 80 200 0 L170 -60 H-170Z" fill="#c9a227" stroke="#8b6a10" stroke-width="6"/><path d="M-150 -60 Q0 -200 150 -60" fill="#e0453a" opacity=".85"/><circle cx="-210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/><circle cx="210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/></g>`;
 const basket=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-90 0 Q0 70 90 0Z" fill="#a0703a"/>${[[-50,-10,"#e0453a"],[-10,-24,"#f4c430"],[30,-12,"#7cc576"],[60,-4,"#ff8fa3"],[-30,-30,"#ffb36b"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="22" fill="${c}"/>`).join("")}</g>`;
+const HANU=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Hn",vanar:true,skin:"#d88a3a",dress:"#e05a47",trim:GOLDC,hairColor:"#b8641e"},o||{}));
+const VANAR=(x,y,s,o)=>person(x,y,s,Object.assign({vanar:true,skin:"#a8784a",dress:"#2f8a6a",trim:GOLDC,hairColor:"#7a5030",crown:"mukut"},o||{}));
+const BEAR=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Jm",bear:true,skin:"#4a3a30",muzzle:"#a89080",dress:"#7a5030",trim:GOLDC,hairColor:"#2a2018",beard:"#d8d8e0"},o||{}));
+const mountain=()=>`<path d="M-100 700 L300 200 L560 520 L820 150 L1200 600 L1450 320 L1700 700Z" fill="#9a8a7a"/><path d="M300 200 L360 280 L250 290Z M820 150 L880 240 L760 240Z" fill="#f0ece6"/><rect y="680" width="1600" height="220" fill="#7a9a5a"/>`;
+const sea=()=>`<rect y="560" width="1600" height="340" fill="#3a8ac0"/>${[600,680,760,840].map((y,i)=>`<path d="M0 ${y} Q200 ${y-20} 400 ${y} T800 ${y} T1200 ${y} T1600 ${y}" stroke="#8ccbf0" stroke-width="6" fill="none"${i===0?' class="pulse"':''}/>`).join("")}<path d="M0 820 Q400 760 900 800 Q1300 840 1600 800 V900 H0Z" fill="#e3c48a"/>`;
+const rain=()=>Array.from({length:40},(_,i)=>`<line x1="${(i*41)%1600}" y1="${(i*67)%500}" x2="${(i*41)%1600-14}" y2="${(i*67)%500+40}" stroke="#a9c8e8" stroke-width="4" opacity=".8"/>`).join("");
 const OLDW=(x,y,s,o)=>person(x,y,s,Object.assign({sari:true,hairColor:"#cfcfd6"},o||{}));
 const EXILE={crown:"jata",dress:"#a0703a",trim:"#6b4423"};
 const BOY=(x,y,s,o)=>person(x,y,s,Object.assign({child:true,crown:"mukut",dress:"#f7c948",trim:"#e05a47"},o||{}));
@@ -466,6 +476,96 @@ const KANDS={1:{
        on:()=>[
         {w:"N",t:"Shabari tells Ram where to go next: to Pampa lake and Rishyamook mountain, where a monkey king called Sugriva can help him find Sita."},
         {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Aranya Kand. Next comes Kishkindha Kand, where Ram meets Hanuman."}]}]}
+ ]}
+]},
+4:{
+  title:"Kishkindha Kand · Hanuman and True Friends",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"Ram meets Hanuman, who loves him from the very first moment. Ram becomes friends with Sugriva, the monkey king, and the monkeys go to search for Sita. At the edge of the ocean, wise old Jambavan reminds Hanuman how strong he really is.",
+  talk:"Who is a true friend to our family? How do they show it?",
+  scenes:[
+ { art:()=>svg(sky("#cfe4f5","#f0f7fc")+mountain()+RAM(560,820,.8,Object.assign({},EXILE))+LAKSH(330,820,.72,Object.assign({},EXILE))+(S.knew?HANU(900,820,.8,{fold:true}):person(900,820,.8,{id:"Hn",skin:"#d9a675",dress:"#f6eedf",trim:"#c45f12",crown:"jata",hairColor:"#3a2a1a"}))+VANAR(1300,640,.5,{id:"Su",mood:S.knew?"happy":"sad"})),
+   title:"Kishkindha Kand", sub:"Tulsidas's Ramcharitmanas · Kishkindha Kand",
+   steps:[
+    {w:"N",t:"Ram and Lakshman reach Rishyamook mountain. Up on the rocks hides Sugriva, a monkey king who has lost everything."},
+    {w:"Su",t:"Who are those two warriors with bows? Has my brother Vali sent them to kill me? Hanuman, go and find out."},
+    {w:"N",t:"Hanuman, Sugriva's wisest friend, goes down disguised as a holy man."},
+    {w:"Hn",t:"Who are you, so radiant, wandering in this wild forest?"},
+    {w:"R",t:"We are the sons of King Dasharath of Ayodhya. I am Ram, and this is my brother Lakshman. My wife Sita has been taken, and we are searching for her."},
+    {act:"tap",flag:"knew",w:"N",q:"The moment Hanuman hears Ram's name, his heart knows.",label:"Hanuman shows his true form",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_KIS,"प्रभु पहिचानि परेउ कपि चरना। सो सुख उमा नहिं बरना॥","Prabhu pahichaani pareu kapi charana, so sukh Uma nahin barana.","Recognising his Lord, Hanuman fell at his feet. That joy, Uma, cannot be described.")},
+      {w:"N",t:"Lord Shiva, telling this story to Parvati, can't find words for Hanuman's joy. It's the joy of finally finding the one you've been waiting for all your life."},
+      {w:"N",t:"Hanuman lifts Ram and Lakshman onto his shoulders and carries them up the mountain to meet Sugriva."}]}
+ ]},
+ { art:()=>svg(sky("#ffe3b0","#fff6e6")+mountain()+`<g transform="translate(800 790)"><circle cy="-50" r="80" fill="#ffd36b" opacity=".4" class="pulse"/><path class="flick" d="M0 -120 C50 -60 40 0 0 6 C-40 0 -50 -60 0 -120Z" fill="#ffb36b"/></g>`+RAM(560,820,.8,Object.assign({mood:"happy"},EXILE))+VANAR(1040,820,.8,{id:"Su",mood:S.friend?"happy":"sad"})+HANU(1300,820,.7,{})),
+   steps:[
+    {w:"N",t:"Sugriva tells his story. His elder brother Vali threw him out of the kingdom, took his wife, and now wants him dead."},
+    {w:"N",t:"Ram listens. He knows exactly how it feels to lose a home and a wife."},
+    {w:"N",t:"With the sacred fire as their witness, Ram and Sugriva promise to be friends for life. Then Ram explains what a true friend is:"},
+    {w:"R",t:()=>RV(REF_KIS,"जे न मित्र दुख होहिं दुखारी। तिन्हहि बिलोकत पातक भारी॥","Je na mitra dukh hohin dukhaari, tinhahi bilokat paatak bhaari.","Those who don't feel sad when their friend is suffering: even to look at them is a great wrong.")},
+    {w:"R",t:()=>RV(REF_KIS,"निज दुख गिरि सम रज करि जाना। मित्र क दुख रज मेरु समाना॥","Nij dukh giri sam raj kari jaana, mitra ka dukh raj Meru samaana.","Think of your own sorrow, even if it's as big as a mountain, as small as dust. And think of a friend's sorrow, even if it's as small as dust, as big as Mount Meru.")},
+    {act:"choice",w:"N",q:"A friend is going through a hard time. What would you do?",
+     opts:[["Call them","call"],["Visit or send food","visit"],["Just listen","listen"],["I'm not sure","unsure"]],
+     on:k=>{S.friend=true;return [{w:"N",t:{call:"That's Ram's kind of friendship. Your voice might be the best part of their day.",visit:"That's Ram's kind of friendship. Showing up says more than words.",listen:"That's often the most precious gift. Most people just want to be heard.",unsure:"That's honest. Even a short message saying \"I'm thinking of you\" makes their sorrow feel a little smaller."}[k]}];}}
+ ]},
+ { art:()=>svg(sky(S.vali?"#d8d0e0":"#ffe3b0",S.vali?"#f0ecf4":"#fff6e6")+forest()+`<g transform="translate(330 800)"><rect x="-26" y="-260" width="52" height="260" fill="#7a4e2a"/><circle cy="-320" r="150" fill="#3e8e4a"/></g>`+RAM(330,820,.7,Object.assign({mood:S.vali?"sad":"happy"},EXILE))+VANAR(820,820,.85,{id:"Va",dress:"#b03a2e",mood:S.vali?"sad":"angry"})+VANAR(1150,820,.8,{id:"Su",mood:S.vali?"sad":"angry"})),
+   steps:[
+    {w:"N",t:"Sugriva challenges Vali to a fight. Ram watches from behind a tree. Vali is far stronger, and the two brothers look so alike that, at first, Ram can't tell them apart."},
+    {w:"N",t:"Ram puts a garland of flowers around Sugriva's neck, so he will know him. Sugriva fights again."},
+    {act:"tap",flag:"vali",w:"N",q:"Ram has promised to help his friend.",label:"Ram's arrow flies",
+     on:()=>[
+      {w:"N",t:"Vali falls. As he lies on the ground, he looks at Ram and asks a hard question:"},
+      {w:"Va",t:()=>RV(REF_KIS,"धर्म हेतु अवतरेहु गोसाई। मारेहु मोहि ब्याध की नाई॥","Dharam hetu avatarehu gosaai, maarehu mohi byaadh ki naai.","Lord, you came to earth to protect dharma. So why did you kill me like a hunter, from hiding?")},
+      {w:"R",t:"Vali, you threw out your own brother and took his wife. You knew it was wrong, and still you did it."},
+      {w:"N",t:"Vali's anger fades. He asks Ram to look after his young son, Angad, and he leaves this world with his eyes fixed on Ram."},
+      {act:"choice",w:"N",q:"People have discussed Vali's question for hundreds of years. What do you think?",
+       opts:[["Ram was right: Vali had done a great wrong","right"],["It still feels unfair","unfair"],["I'm not sure","unsure"]],
+       on:k=>[{w:"N",t:{right:"Many people agree. Tulsidas shows Vali himself accepting Ram's answer in the end.",unfair:"You're not alone. Many thoughtful people have felt the same, and the Ramayan doesn't hide the question.",unsure:"That's an honest answer. Some questions are meant to be thought about, not settled quickly."}[k]},
+        {w:"N",t:"The Ramayan doesn't hide hard questions. Thinking about them carefully is part of dharma too."}]}]}
+ ]},
+ { art:()=>svg(sky("#a8b8c8","#d8e0e8")+mountain()+rain()+RAM(520,820,.8,Object.assign({},EXILE))+LAKSH(780,820,.75,Object.assign({mood:S.remind?"happy":"angry"},EXILE))+VANAR(1180,820,.8,{id:"Su",dress:"#7a4fb0",mood:S.remind?"sad":"happy"})+HANU(1400,820,.65,{})),
+   steps:[
+    {w:"N",t:"Sugriva becomes king of Kishkindha. But the rainy season has begun, and the search for Sita must wait. Ram and Lakshman shelter in a cave on Prabarshan mountain."},
+    {w:"N",t:"Watching the storms, Ram finds lessons in everything. Looking at the lightning, he says:"},
+    {w:"R",t:()=>RV(REF_KIS,"दामिनि दमक रह न घन माहीं। खल कै प्रीति जथा थिर नाहीं॥","Daamini damak rah na ghan maahin, khal kai preeti jatha thir naahin.","The lightning's flash never stays in the clouds, just as the friendship of a wicked person never lasts.")},
+    {w:"N",t:"The rains end. But Sugriva, enjoying his new palace, has forgotten his promise. Lakshman is furious."},
+    {act:"tap",flag:"remind",w:"N",q:"Hanuman knows what to do.",label:"Hanuman reminds Sugriva",
+     on:()=>[
+      {w:"Hn",t:"My king, Ram kept his promise to you. Now it's time to keep yours."},
+      {w:"N",t:"Sugriva is ashamed. He falls at Ram's feet and calls every monkey and bear in the land to begin the search."},
+      {w:"N",t:"Comfort can make anyone forget a promise. A good friend, like Hanuman, gently reminds us."},
+      {act:"choice",w:"N",q:"Is there a promise you've been putting off?",
+       opts:[["Calling or visiting someone","call"],["Helping a friend","help"],["A promise to myself","self"],["No, I'm all caught up","none"]],
+       on:k=>[{w:"N",t:{call:"Then let today be the day, like Sugriva. Even a short call keeps a promise alive.",help:"Then send them one message today to set a time. Small steps keep promises.",self:"Promises to yourself count too. Start with one small step today.",none:"Wonderful. Keep it that way!"}[k]}]}]}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+mountain()+RAM(620,820,.85,Object.assign({bless:S.ring},EXILE))+HANU(900,820,.8,{fold:true,mood:"happy"})+(S.ring?`<circle cx="760" cy="520" r="30" fill="none" stroke="${GOLDC}" stroke-width="10"/><circle cx="760" cy="520" r="70" fill="#fff3b0" opacity=".5" class="pulse"/>`:"")+[1100,1220,1340,1460].map((x,i)=>VANAR(x,830,.5,{crown:"",dress:["#2f8a6a","#e05a47","#7a4fb0","#f08a24"][i]})).join("")),
+   steps:[
+    {w:"N",t:"Thousands of monkeys and bears gather. Sugriva sends them out in all four directions: east, west, north and south. They have one month to find Sita."},
+    {w:"N",t:"Hanuman goes south with Prince Angad and wise old Jambavan, king of the bears. Last of all, Hanuman bows to Ram."},
+    {act:"tap",flag:"ring",w:"N",q:"Ram knows Hanuman is the one who will find her.",label:"Ram gives Hanuman his ring",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_KIS,"परसा सीस सरोरुह पानी। करमुद्रिका दीन्हि जन जानी॥","Parasa sees saroruh paani, karamudrika deenhi jan jaani.","With his lotus-soft hand, Ram touched Hanuman's head and, knowing him as his own devoted one, gave him his ring.")},
+      {w:"R",t:"Show this ring to Sita, so she knows you come from me. Tell her I am coming."}]}
+ ]},
+ { art:()=>svg(sky("#bfe3f5","#eef8fc")+sea()+(S.big?`<circle cx="760" cy="420" r="320" fill="#fff3b0" opacity=".35" class="pulse"/>`+HANU(760,830,1.5,{mood:"happy"}):HANU(760,830,.75,{mood:"sad"}))+BEAR(400,830,.8,{bless:true})+VANAR(1150,830,.6,{id:"An",crown:"mukut",dress:"#2f8a6a",mood:S.big?"happy":"sad"})+VANAR(1380,830,.55,{crown:"",dress:"#e05a47",mood:S.big?"happy":"sad"})),
+   steps:[
+    {w:"N",t:"The month is almost over. The southern search party has looked everywhere, and found nothing. Now they sit by the endless ocean, tired and hopeless."},
+    {w:"N",t:"Then an old vulture appears: Sampati, Jatayu's elder brother. From high above, his eyes can see very far."},
+    {w:"Sp",t:"I can see her. Sita is in Lanka, in Ravana's garden, a hundred yojans across this ocean."},
+    {w:"N",t:"A hundred yojans! One by one, the monkeys say how far they could jump. Nobody can go that far. Angad might reach Lanka, but he's not sure he could come back."},
+    {w:"N",t:"All this time, Hanuman sits quietly. He doesn't seem to know how strong he really is."},
+    {w:"Jm",t:"Hanuman, why are you so quiet? You are the son of the wind god. You were born for this."},
+    {w:"Jm",t:()=>RV(REF_KIS,"कवन सो काज कठिन जग माहीं। जो नहिं होइ तात तुम्ह पाहीं॥","Kavan so kaaj kathin jag maahin, jo nahin hoi taat tumh paahin.","What task in this world is so hard, my dear, that you cannot do it?")},
+    {act:"tap",flag:"big",w:"N",q:"Hanuman remembers who he really is.",label:"Hanuman remembers his strength",
+     on:()=>[
+      {w:"N",t:"Hanuman grows and grows, as tall as a mountain, shining like gold. He roars with joy: \"Jai Shri Ram!\""},
+      {w:"N",t:"Sometimes we forget how strong we are, until someone who loves us reminds us. And sometimes we can be the Jambavan for someone else."},
+      {act:"write",w:"N",q:"Make your card. Like Hanuman, what can I do that I've been doubting?",ph:"e.g. Apply for the job I've been scared of",
+       ref:REF_KIS,rom:"Kavan so kaaj kathin jag maahin",card:v=>TF("Like Hanuman, I can do this: <strong>{v}</strong>",v),
+       on:()=>[
+        {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Kishkindha Kand. Next comes Sundar Kand: Hanuman's great leap to Lanka."}]}]}
  ]}
 ]}};
 
