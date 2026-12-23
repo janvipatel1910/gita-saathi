@@ -127,7 +127,10 @@ const deer=(x,y)=>`<g transform="translate(${x} ${y})"><g class="breathe"><ellip
 const bird=(x,y,s,down)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${down?"M-40 0 Q-180 40 -240 10":"M-40 -10 Q-160 -160 -260 -120"}" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>${down?"":`<path d="M40 -10 Q160 -160 260 -120" stroke="#7a4e2a" stroke-width="44" stroke-linecap="round" fill="none"/>`}<ellipse rx="80" ry="60" fill="#8b5a2b"/><circle cx="70" cy="-60" r="40" fill="#e6e6ec"/><path d="M100 -60 l40 12 l-40 10Z" fill="#f4c430"/><circle cx="80" cy="-68" r="7" fill="${INK}"/>${down?`<path d="M64 -80 q16 -10 32 0" stroke="${INK}" stroke-width="5" fill="none"/>`:""}</g>`;
 const chariot=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-200 0 Q0 80 200 0 L170 -60 H-170Z" fill="#c9a227" stroke="#8b6a10" stroke-width="6"/><path d="M-150 -60 Q0 -200 150 -60" fill="#e0453a" opacity=".85"/><circle cx="-210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/><circle cx="210" cy="-10" r="30" fill="#fff3b0" opacity=".6"/></g>`;
 const basket=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-90 0 Q0 70 90 0Z" fill="#a0703a"/>${[[-50,-10,"#e0453a"],[-10,-24,"#f4c430"],[30,-12,"#7cc576"],[60,-4,"#ff8fa3"],[-30,-30,"#ffb36b"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="22" fill="${c}"/>`).join("")}</g>`;
-const HANU=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Hn",vanar:true,skin:"#d88a3a",dress:"#e05a47",trim:GOLDC,hairColor:"#b8641e"},o||{}));
+const HANU=(x,y,s,o)=>{o=Object.assign({id:"Hn",vanar:true,skin:"#d88a3a",dress:"#e05a47",trim:GOLDC,hairColor:"#b8641e",crown:"mukut",muzzle:"#f6d2a8"},o||{});
+  // Hanuman ji's gada (mace), held at his side unless his hands are folded
+  const gada=(o.fold||o.gada===false)?"":`<g transform="translate(${x} ${y}) scale(${s})"><line x1="-62" y1="-40" x2="-92" y2="-205" stroke="#8b5a2b" stroke-width="13" stroke-linecap="round"/><circle cx="-96" cy="-232" r="38" fill="${GOLDC}" stroke="#b8860b" stroke-width="5"/><path d="M-130 -232 h68 M-96 -266 v68" stroke="#b8860b" stroke-width="4"/><circle cx="-96" cy="-276" r="8" fill="${GOLDC}"/></g>`;
+  return gada+person(x,y,s,o);};
 const VANAR=(x,y,s,o)=>person(x,y,s,Object.assign({vanar:true,skin:"#a8784a",dress:"#2f8a6a",trim:GOLDC,hairColor:"#7a5030",crown:"mukut"},o||{}));
 const BEAR=(x,y,s,o)=>person(x,y,s,Object.assign({id:"Jm",bear:true,skin:"#4a3a30",muzzle:"#a89080",dress:"#7a5030",trim:GOLDC,hairColor:"#2a2018",beard:"#d8d8e0"},o||{}));
 const mountain=()=>`<path d="M-100 700 L300 200 L560 520 L820 150 L1200 600 L1450 320 L1700 700Z" fill="#9a8a7a"/><path d="M300 200 L360 280 L250 290Z M820 150 L880 240 L760 240Z" fill="#f0ece6"/><rect y="680" width="1600" height="220" fill="#7a9a5a"/>`;
@@ -867,7 +870,7 @@ let S={};
 function kandList(){
   init(); stopVoice();
   const ready=READY();
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
+  app.innerHTML=`<i data-root="ramayan" hidden></i><div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
    <h1>${T("The Ramayan Story")}</h1><p class="lead">${T("Tulsidas's Ramcharitmanas, Kand by Kand. Each one is a story where you make choices and keep a card at the end.")}</p>
    <div class="chlist">${KANDLIST.map(([n,name,about])=>{const ok=ready.includes(n),d=kandDone(n);
      return `<button class="ch${ok?" open":""}${d?" done":""}" type="button" data-k="${n}"${ok?"":" disabled aria-disabled=\"true\""}><span class="n">${n}</span><span class="t"><b>${T(about)}</b><i>${T(name)}</i></span><span class="s">${T(!ok?"Coming soon":d?"Play again":"Play")}</span></button>`;}).join("")}</div>

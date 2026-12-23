@@ -296,6 +296,47 @@ label.tts{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:.9
 .ch.open .s{background:var(--marigold);color:var(--ink)}
 .ch.open.done .s{background:var(--peacock);color:#fff}
 .ch.locked{opacity:.7}
+
+/* tab bar + new home */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:#fffdf8;border-top:1px solid #f0dcbc;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(80,50,10,.07)}
+body.tabs .tabbar{display:flex;justify-content:space-around}
+body.tabs{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.tabs #toHome{display:none}
+body.tabs .soundbtn{display:none}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:12px 0}
+.setrow b{font-family:var(--display)}
+.tabbar button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-family:var(--display);font-size:.76rem;font-weight:700;color:#8a7d6a;padding:4px 0;cursor:pointer;min-height:52px;border-radius:14px}
+.tabbar button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:#1f8a8a}
+.tabbar button.on svg{fill:rgba(31,138,138,.14)}
+.tabbar button:focus-visible{outline:3px solid #1f8a8a;outline-offset:-3px}
+.hello{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin:6px 0 10px}
+.hello svg{width:96px;height:auto}
+.hello h1{margin:0}
+.hello .hi1{margin:0;font-family:var(--display);font-weight:700;color:#8a7d6a}
+.hello .lead{margin:.2em 0 0;font-size:1rem}
+.tv{background:#fff;border:2px solid #f0dcbc;border-radius:22px;padding:16px 18px;margin:12px 0}
+.tv h2{margin:0 0 8px;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:#c45f12}
+.tv.ram h2{color:#c45f12}.tv:not(.ram) h2{color:#2f5fa8}
+.tv .verse{margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.tile{border:0;border-radius:22px;padding:16px;text-align:left;cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:6px;font:inherit;min-height:150px}
+.tile.gita{background:linear-gradient(160deg,#3f7fd0,#2f5fa8)}
+.tile.ram{background:linear-gradient(160deg,#e8822a,#c45f12)}
+.tile .k{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.15}
+.tile .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:auto}
+.tile .bar i{display:block;height:100%;background:#fff}
+.tile .p{font-size:.85rem;opacity:.95}
+.tile .c{font-family:var(--display);font-weight:700;font-size:.82rem;line-height:1.25;background:#fff;color:#2b2438;border-radius:99px;padding:.3em .8em;align-self:flex-start}
+.feelbar{width:100%;border:0;border-radius:22px;padding:16px 18px;margin:0 0 12px;text-align:left;cursor:pointer;font:inherit;background:linear-gradient(160deg,#25a3a3,#1f8a8a);color:#fff;display:flex;flex-direction:column;gap:4px}
+.feelbar .k{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.feelbar .d{opacity:.95}
+.askram.wide{width:100%;display:flex;flex-direction:column;gap:4px;text-align:left;margin:16px 0}
+.askram.wide .k{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.askram.wide .d{font-weight:400;opacity:.95;font-size:.95rem}
+.answer.ramans{border-top:2px dashed #f0dcbc;margin-top:14px;padding-top:12px}
+.bookTag{color:#2f5fa8;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sethead{margin-top:28px}
 </style>
 </head>
 <body>
@@ -555,13 +596,24 @@ const HELP_QUIET_EN=`<div class="help quiet">This app shares the wisdom of the G
 function feelings(msg){
   try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
   const seen=new Set(cards.map(c=>c.id));
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button></div>
-   <div class="hero">${svg(sky("#fff6e6","#fff6e6")+`<circle cx="800" cy="520" r="330" fill="#ffe7a8"/>`+krishna(800,900,1.9,{flute:true}),"300 80 1000 820")}
-     <div><h1>${T("Feeling Anxious?")}</h1><p class="lead">${msg||T("Tell me, what's going on? Pick what you're feeling, and hear what Krishna said about it.")}</p></div></div>
+  app.innerHTML=`<i data-root="ask" hidden></i><div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
+   <h1>${T("How are you feeling?")}</h1>
+   <p class="lead">${msg||T("Tell us in your own words, or pick a feeling. You'll get help from both the Gita and the Ramayan.")}</p>
+   <form class="ask" id="askForm" autocomplete="off">
+     <label for="askIn">${T("What's on your mind?")}</label>
+     <div class="askrow"><textarea id="askIn" rows="2" maxlength="300" placeholder="${T("e.g. I'm feeling lost and don't know what to do with my life")}"></textarea>
+     <button type="submit">${T("Ask")}</button></div>
+     <span class="tiny">${T("Write in English, Hindi, Gujarati or Hinglish.")}</span>
+   </form>
+   <h2>${T("Or pick a feeling")}</h2>
    <div class="grid">${FEELINGS.map(f=>`<button class="feel${seen.has(f.id)?" done":""}" data-id="${f.id}" type="button"><span class="dot" style="background:${f.color}"></span>${LANG==="en"?`<span class="hi">${f.en}</span>`:`<span class="hi">${T(f.hi)}</span><span class="en">${T(f.en)}</span>`}</button>`).join("")}</div>
    ${cards.length?`<h2>${T("My cards")} <span class="tiny">${T(`(${cards.length}, saved on this device)`)}</span></h2><div class="cards">${cards.slice().reverse().slice(0,6).map(c=>`<div class="mini"><span class="r">${esc(TR(c.ref))}</span><span>${c.html}</span></div>`).join("")}</div>`:""}
+   ${window.Ramayan?`<button type="button" class="askram wide" id="goAskRam2"><span class="k">🙏 ${T("Ask Shri Ram")}</span><span class="d">${T("Ram Shalaka Prashnavali")}: ${T("hold a question in your heart and touch the grid, as families have done for generations.")}</span></button>`:""}
    ${HELP_QUIET_()}`;
   app.querySelectorAll(".feel").forEach(b=>b.onclick=()=>open(b.dataset.id));document.getElementById("toHome").onclick=()=>mainHome();
+  bindLang(()=>feelings(msg)); {const a=document.getElementById("goAskRam2"); if(a) a.onclick=()=>window.Ramayan.ask();}
+  document.getElementById("askForm").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("askIn").value.trim();if(!v){document.getElementById("askIn").focus();return;}askKrishna(v);});
+  document.getElementById("askIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.getElementById("askForm").requestSubmit();}});
   window.scrollTo(0,0);
 }
 
@@ -569,6 +621,16 @@ function feelings(msg){
 let F=null, st={};
 /* Ramayan moments that match a feeling (Tulsidas's Ramcharitmanas). Add more as each Kand is built. */
 const RAMF={
+ mind:{kand:1,ref:"Ramcharitmanas · Bal Kand",play:"Play Bal Kand",
+  dev:"होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥",
+  rom:"Hoihi soi jo Ram rachi raakha, ko kari tark badhaavai saakha.",
+  mean:"Whatever Ram has planned will happen. Why keep growing the branches of argument?",
+  story:"Lord Shiva said this when Sati couldn't stop doubting and going over things in her mind. Some thoughts grow like branches: the more we argue with them, the bigger they get. Do what you can, then let the rest be."},
+ tired:{kand:5,ref:"Ramcharitmanas · Sundar Kand",play:"Play Sundar Kand",
+  dev:"सो सब तव प्रताप रघुराई। नाथ न कछु मोरि प्रभुताई॥",
+  rom:"So sab tav prataap Raghuraai, naath na kachhu mori prabhutaai.",
+  mean:"All of that was your power, Lord. None of it was my own greatness.",
+  story:"Hanuman crossed an ocean and faced a whole city alone, yet he never thought he had done it by himself. When you feel burnt out, remember: you don't have to carry everything on your own strength. Let others, and God, carry some of it."},
  fear:{kand:1,ref:"Ramcharitmanas · Bal Kand",play:"Play Bal Kand",
   dev:"मंगल भवन अमंगल हारी। द्रवौ सो दसरथ अजिर बिहारी॥",
   rom:"Mangal bhavan amangal haari, dravau so Dasarath ajir bihaari.",
@@ -726,7 +788,7 @@ const FEELKEYS={
  mind:["overthink","can't stop thinking","cant stop thinking","racing","thoughts","can't sleep","cant sleep","insomnia","restless","focus","concentrat","distract","soch","neend","सोच","नींद","बेचैन","ध्यान नहीं","વિચાર","ઊંઘ","બેચેન"],
  tired:["tired","exhaust","burnt out","burned out","burnout","no energy","drained","overwork","too much work","long shift","sleepy","thak","थक","થાક","થાકી"],
  alone:["alone","lonely","loneliness","no one","nobody","isolat","too much","overwhelm","can't cope","cant cope","akela","akeli","अकेल","कोई नहीं","एकल","એકલ","કોઈ નથી"],
- confused:["confus","don't know what","dont know what","what to do","what should i","should i","decide","decision","choice","unsure","stuck","no direction","kya karun","kya karu","samajh nahi","उलझन","क्या करूँ","क्या करूं","फ़ैसला","फैसला","निर्णय","समझ नहीं","મૂંઝવણ","શું કરું","નિર્ણય","સમજાતું નથી"],
+ confused:["feeling lost","feel lost","i'm lost","im lost","i am lost","so lost","lost in life","no purpose","purpose","meaning of life","bhatak","भटक","खोया हुआ","खोई हुई","ભટક","ખોવાઈ","confus","don't know what","dont know what","what to do","what should i","should i","decide","decision","choice","unsure","stuck","no direction","kya karun","kya karu","samajh nahi","उलझन","क्या करूँ","क्या करूं","फ़ैसला","फैसला","निर्णय","समझ नहीं","મૂંઝવણ","શું કરું","નિર્ણય","સમજાતું નથી"],
  homesick:["homesick","home sick","miss home","missing home","miss my family","miss my parents","miss my mum","miss my mom","miss my dad","far from home","far from family","abroad","back home","back in india","new country","moved to","desh","ghar ki yaad","ghar yaad","videsh","घर की याद","घर याद","विदेश","परिवार से दूर","ઘરની યાદ","ઘર યાદ","વિદેશ","પરિવારથી દૂર"],
  guilt:["guilt","guilty","regret","ashamed","shame","my fault","messed up","mistake","hurt someone","i hurt","sorry","apologis","apologiz","galti","pachta","sharm","ग़लती","गलती","पछता","शर्म","अपराध","ભૂલ","પસ્તા","શરમ"]
 };
@@ -766,20 +828,23 @@ function showAnswer(text,res){
   const top=crisis?FEELINGS.find(f=>f.id==="alone"):(ids[0]?FEELINGS.find(f=>f.id===ids[0]):null);
   const others=ids.filter(id=>!top||id!==top.id).slice(0,2).map(id=>FEELINGS.find(f=>f.id===id)).filter(Boolean);
   const verseBox=f=>`<div class="verse"><span class="ref">${TR(f.ref)}</span><div class="dev" lang="sa">${SCR(f.dev)}</div>${LANG==="en"?`<div class="rom">${f.rom}</div>`:""}<div class="mean">${T(f.mean)}</div></div>`;
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button></div>
-   <h1>${T("Krishna's words for you")}</h1>
+  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Back")}</button></div>
+   <h1>${T("Words for you from the Gita and the Ramayan")}</h1>
    <blockquote class="said"><span>${T("You said:")}</span> ${esc(text)}</blockquote>
    ${crisis?`<div class="help crisis"><strong>${T("It sounds like you are going through something very painful. You don't have to face this alone.")}</strong><br>${T("Please talk to someone now. In the UK, call Samaritans free on <strong>116 123</strong>, any time. In India, call Tele-MANAS on <strong>14416</strong>. If you are in danger, call 999 (UK) or 112 (India).")}</div>`:""}
    ${top?`<section class="answer"><p class="lead">${T(crisis?"While you reach out, here is Krishna's promise to you:":"It sounds like this might help:")} <b>${T(top.en)}</b></p>
+      <p class="tiny bookTag">${T("From the Bhagavad Gita")}</p>
       ${verseBox(top)}
-      <button type="button" id="goTop">${T("Let's work through it together")}</button></section>`
+      <button type="button" id="goTop">${T("Let's work through it together")}</button></section>
+      ${RAMF[top.id]?(R=>`<section class="answer ramans"><p class="tiny ramtag">${T("From the Ramayan")}</p><div class="verse"><span class="ref">${T(R.ref)}</span><div class="dev" lang="awa">${SCR(R.dev)}</div>${LANG==="en"?`<div class="rom">${R.rom}</div>`:""}<div class="mean" data-k="${encodeURIComponent(R.mean)}">${T(R.mean)}</div></div><p>${T(R.story)}</p>${window.Ramayan?`<button type="button" class="opt" id="goRamK" data-k="${R.kand}">${T(R.play)}</button>`:""}</section>`)(RAMF[top.id]):""}`
      :`<section class="answer"><p class="lead">${T("I couldn't find the right verse for that. Pick the feeling that's closest:")}</p></section>`}
    ${others.length?`<h2>${T("Other verses that may help")}</h2><div class="chips">${others.map(f=>`<button type="button" class="opt" data-id="${f.id}">${T(f.en)}</button>`).join("")}</div>`:""}
    <p><button type="button" class="ghost" id="allFeel">${T("See all feelings")}</button></p>
    <p class="tiny">${res.source==="ai"?T("Matched with smart matching. Your words were not saved."):T("What you type stays on this phone. It isn't sent anywhere or saved.")}</p>
    ${crisis?"":HOME_HELP_()}`;
-  document.getElementById("toHome").onclick=()=>mainHome();
+  document.getElementById("toHome").onclick=()=>feelings();
   document.getElementById("allFeel").onclick=()=>window.openFeelings();
+  {const rk=document.getElementById("goRamK"); if(rk) rk.onclick=()=>window.Ramayan.play(+rk.dataset.k);} bilVerses(app);
   const g=document.getElementById("goTop"); if(g) g.onclick=()=>open(top.id);
   app.querySelectorAll(".chips .opt").forEach(b=>b.onclick=()=>open(b.dataset.id));
   window.scrollTo(0,0);
@@ -1059,8 +1124,8 @@ function diary(){
   stopVoice();
   const items=[...loadCards().map(c=>({k:"card",when:c.when||0,ref:c.ref,html:c.html})),...loadNotes().map((n,i)=>({k:"note",when:n.when,text:n.text,idx:i}))].sort((a,b)=>b.when-a.when);
   const total=practiceDays().length;
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button></div>
-   <h1>${T("My Gita diary")}</h1>
+  app.innerHTML=`<i data-root="diary" hidden></i><div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
+   <h1>${T("My diary")}</h1>
    <p class="lead">${T("Your cards, your notes and your practice, all in one place.")}</p>
    <div class="stats"><div><b>${total}</b><span>${T(total===1?"day practised":"days practised")}</span></div><div><b>${loadCards().length}</b><span>${T("cards")}</span></div><div><b>${loadNotes().length}</b><span>${T("notes")}</span></div></div>
    <form class="ask" id="noteForm" autocomplete="off">
@@ -1073,8 +1138,15 @@ function diary(){
       :`<article class="ditem note"><span class="when">${fmtDate(it.when)} · ${T("Note")}</span><p>${esc(it.text).replace(/\n/g,"<br>")}</p><button type="button" class="ghost del" data-i="${it.idx}">${T("Delete")}</button></article>`).join("")}</div>
      <button type="button" class="opt" id="copyDiary">${T("Copy my diary")}</button>`
    :`<p class="empty">${T("Your diary is empty for now. Cards you make in the app, and notes you write here, will appear here.")}</p>`}
-   <p class="tiny">${T("Your diary is saved only on this phone. Nobody else can see it.")}</p>`;
+   <p class="tiny">${T("Your diary is saved only on this phone. Nobody else can see it.")}</p>
+   <h2 class="sethead">${T("Settings")}</h2>
+   <div class="setrow"><b>${T("Background sound")}</b><button type="button" class="opt" id="sndSet" aria-pressed="${Sound.on}">${T(Sound.on?"On":"Off")}</button></div>
+   ${familyCard()}
+   ${cloudCard()}
+   <div id="installHost">${installCard()}</div>
+   ${HOME_HELP_()}`;
   document.getElementById("toHome").onclick=()=>mainHome();
+  bindLang(()=>diary()); bindFamily(()=>diary()); document.getElementById("sndSet").onclick=()=>{Sound.toggle(); diary();}; bindInstall(); {const ga=document.getElementById("goAccount"); if(ga) ga.onclick=()=>account();}
   document.getElementById("noteForm").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("noteIn").value.trim();if(!v){document.getElementById("noteIn").focus();return;}const a=loadNotes();a.push({text:v,when:Date.now()});saveNotes(a);diary();});
   app.querySelectorAll(".del").forEach(b=>b.onclick=()=>{
     if(b.dataset.sure){const a=loadNotes();const gone=a.splice(+b.dataset.i,1)[0];if(gone)Cloud.forgetNote(gone.when);saveNotes(a);diary();}
@@ -1119,9 +1191,10 @@ function familyCard(){
     ${FAM.on?`<div class="famlangs"><span>${T("Also show in:")}</span>${LANGS.filter(([k])=>k!==LANG).map(([k,l])=>`<button type="button" class="lang${k===sec?" on":""}" data-sec="${k}" aria-pressed="${k===sec}" lang="${k}">${l}</button>`).join("")}</div>`:""}
   </section>`;
 }
-function bindFamily(){
-  const b=document.getElementById("famBtn"); if(b) b.onclick=()=>{FAM.on=!FAM.on; if(FAM.on&&!FAM.second) FAM.second=famSecond(); saveFam(); mainHome();};
-  app.querySelectorAll("[data-sec]").forEach(x=>x.onclick=()=>{FAM.second=x.dataset.sec; saveFam(); mainHome();});
+function bindFamily(redraw){
+  redraw=redraw||mainHome;
+  const b=document.getElementById("famBtn"); if(b) b.onclick=()=>{FAM.on=!FAM.on; if(FAM.on&&!FAM.second) FAM.second=famSecond(); saveFam(); redraw();};
+  app.querySelectorAll("[data-sec]").forEach(x=>x.onclick=()=>{FAM.second=x.dataset.sec; saveFam(); redraw();});
 }
 const HOME_HELP_EN=`<div class="help quiet">Gyaan Ghar shares the wisdom of the Gita and the Ramayan. It isn't a replacement for talking to someone. If things feel very heavy, call <strong>Samaritans 116 123</strong> (UK) or <strong>Tele-MANAS 14416</strong> (India).</div>`;
 const HOME_HELP_=()=>T(HOME_HELP_EN);
@@ -1132,41 +1205,35 @@ function langBar(){return `<div class="langs" role="group" aria-label="${T("Lang
 function bindLang(redraw){app.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("gs-lang",LANG);}catch(e){}setLangAttr();redraw();Sound.paint();});}
 function mainHome(msg){
   stopVoice();
-  const n=window.mgCards?window.mgCards().length:0, dc=doneCount(), nx=nextChapter();
-  const day=Math.floor(Date.now()/86400000), V=FEELINGS[day%FEELINGS.length];
-  const cont=nx?(nx===1&&dc===0?T("Start with Chapter 1"):T(`Continue: Chapter ${nx}`)):T("You've finished all 18 chapters. Play any chapter again");
-  app.innerHTML=`
+  const dc=doneCount(), nx=nextChapter(), R=window.Ramayan, rd=R?R.done():0, rn=R?R.next():null;
+  const day=Math.floor(Date.now()/86400000);
+  const pool=FEELINGS.map(f=>({id:f.id,ref:f.ref,dev:f.dev,rom:f.rom,mean:f.mean,ram:false})).concat(Object.keys(RAMF).map(id=>Object.assign({id,ram:true},RAMF[id])));
+  const V=pool[(day*5)%pool.length];
+  const h=new Date().getHours(), hello=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  const gCont=nx?(nx===1&&dc===0?T("Start with Chapter 1"):T(`Continue: Chapter ${nx}`)):T("Play any chapter again");
+  const rCont=rn?(rd===0?T("Start with Bal Kand"):T(`Continue: Kand ${rn}`)):T("Play any Kand again");
+  app.innerHTML=`<i data-root="home" hidden></i>
    <div class="topbar"><span class="brand">${T("Gyaan Ghar")}</span>${langBar()}</div>
-   <div class="hero">${svg(sky("#fff6e6","#fff6e6")+`<circle cx="800" cy="520" r="330" fill="#ffe7a8"/>`+krishna(800,900,1.9,{flute:true}),"300 80 1000 820")}
-     <div><h1>${T("Namaste!")}</h1><p class="lead">${msg||T("Wisdom from the Bhagavad Gita and the Ramayan, for the moments when life feels heavy.")}</p></div></div>
-   <form class="ask" id="askForm" autocomplete="off">
-     <label for="askIn">${T("Tell Krishna what's on your mind")}</label>
-     <div class="askrow"><textarea id="askIn" rows="2" maxlength="300" placeholder="${T("e.g. I failed my driving test and I feel useless")}"></textarea>
-     <button type="submit">${T("Ask")}</button></div>
-     <span class="tiny">${T("Write in English, Hindi, Gujarati or Hinglish.")}</span>
-   </form>
-   <div class="doors">
-     <button class="door feelings" id="goFeel" type="button"><span class="k">${T("Feeling anxious?")}</span><span class="d">${T("Tell Krishna what you're feeling and hear the verse that speaks to it.")}</span><span class="p">${T(`${FEELINGS.length} feelings`)}${n?" · "+T(n===1?"1 card saved":`${n} cards saved`):""}</span></button>
-     <div class="door gita"><button type="button" id="goGita" class="doorbtn"><span class="k">${T("The Gita Story")}</span><span class="d">${T("The whole Gita, chapter by chapter, as a story you take part in.")}</span></button>
-       <div class="prog" role="img" aria-label="${T(`${dc} of 18 chapters done`)}"><i style="width:${dc/18*100}%"></i></div>
-       <span class="p">${T(`${dc} of 18 chapters done`)}</span>
-       <button type="button" id="goNext" class="cont">▶ ${cont}</button></div>
-     ${ramDoor()}
+   <div class="hello">${svg(sky("#fff6e6","#fff6e6")+`<circle cx="800" cy="520" r="330" fill="#ffe7a8"/>`+krishna(800,900,1.9,{flute:true}),"300 80 1000 820")}
+     <div><p class="hi1">${T(hello)}</p><h1>${T("Namaste!")}</h1><p class="lead">${msg||T("Wisdom from the Bhagavad Gita and the Ramayan, for the moments when life feels heavy.")}</p></div></div>
+   <section class="tv${V.ram?" ram":""}" aria-labelledby="tvH">
+     <h2 id="tvH">${T("Today's verse")}</h2>
+     <div class="verse"><span class="ref">${V.ram?T(V.ref):TR(V.ref)}</span><div class="dev" lang="${V.ram?"awa":"sa"}">${SCR(V.dev)}</div>${LANG==="en"?`<div class="rom">${V.rom}</div>`:""}<div class="mean" data-k="${encodeURIComponent(V.mean)}">${T(V.mean)}</div></div>
+     <button type="button" class="opt" id="tvMore">${T("Explore this verse")}</button>
+   </section>
+   <div class="tiles">
+     <button type="button" class="tile gita" id="tGita"><span class="k">${T("The Gita Story")}</span><span class="bar"><i style="width:${dc/18*100}%"></i></span><span class="p">${T(`${dc} of 18 chapters done`)}</span><span class="c">▶ ${gCont}</span></button>
+     ${R?`<button type="button" class="tile ram" id="tRam"><span class="k">${T("The Ramayan Story")}</span><span class="bar"><i style="width:${rd/7*100}%"></i></span><span class="p">${T(`${rd} of 7 Kands done`)}</span><span class="c">▶ ${rCont}</span></button>`:""}
    </div>
+   <button type="button" class="feelbar" id="tFeel"><span class="k">${T("How are you feeling?")}</span><span class="d">${T("Find help from both the Gita and the Ramayan")} ›</span></button>
    ${todayCard()}
-   ${cloudCard()}
-   ${familyCard()}
-   <button type="button" class="door diary" id="goDiary"><span class="k">${T("My Gita diary")}</span><span class="d">${T("Your cards, your notes and your practice, all in one place.")}</span></button>
-   <div id="installHost">${installCard()}</div>
    ${HOME_HELP_()}`;
-  bindLang(()=>mainHome()); bindInstall();
-  document.getElementById("goFeel").onclick=()=>window.openFeelings();
-  document.getElementById("askForm").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("askIn").value.trim();if(!v){document.getElementById("askIn").focus();return;}askKrishna(v);});
-  document.getElementById("askIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.getElementById("askForm").requestSubmit();}});
-  document.getElementById("goGita").onclick=()=>chapters();
-  document.getElementById("goNext").onclick=()=>nx?storyOne(nx):chapters();
-  {const gr=document.getElementById("goRam"); if(gr){gr.onclick=()=>window.Ramayan.open(); document.getElementById("goAskRam").onclick=()=>window.Ramayan.ask(); document.getElementById("goRamNext").onclick=()=>{const n=window.Ramayan.next(); n?window.Ramayan.play(n):window.Ramayan.open();};}}
-  bindToday(); bindFamily(); {const ga=document.getElementById("goAccount"); if(ga) ga.onclick=()=>account();} document.getElementById("goDiary").onclick=()=>diary();
+  bindLang(()=>mainHome()); bilVerses(app);
+  document.getElementById("tvMore").onclick=()=>open(V.id);
+  document.getElementById("tGita").onclick=()=>nx?storyOne(nx):chapters();
+  {const t=document.getElementById("tRam"); if(t) t.onclick=()=>rn?R.play(rn):R.open();}
+  document.getElementById("tFeel").onclick=()=>feelings();
+  bindToday();
   window.scrollTo(0,0);
 }
 function ramDoor(){
@@ -1182,7 +1249,7 @@ function ramDoor(){
 function chapters(){
   stopVoice();
   const done=storyDone();
-  app.innerHTML=`<div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button></div>
+  app.innerHTML=`<i data-root="gita" hidden></i><div class="controls"><button class="ghost" id="toHome" type="button">${T("‹ Home")}</button><span class="spacer"></span>${langBar()}</div>
    <h1>${T("The Gita Story")}</h1><p class="lead">${T("18 chapters, 18 levels. Each one is a short story where you make choices and keep a card at the end.")}</p>
    <div class="chlist">${CHAPTERS.map((c,i)=>{
      if(i===0) return `<button class="ch open${done?" done":""}" id="ch12" type="button"><span class="n">1–2</span><span class="t"><b>${T("Arjuna's Sorrow, Krishna's Wisdom")}</b><i>${T(c[0])} · ${T(CHAPTERS[1][0])}</i></span><span class="s">${T(done?"Play again":"Play")}</span></button>`;
@@ -1190,7 +1257,7 @@ function chapters(){
      const d=isDone(i+1);return `<button class="ch open${d?" done":""}" data-ch="${i+1}" type="button"><span class="n">${i+1}</span><span class="t"><b>${T(c[1])}</b><i>${T(c[0])}</i></span><span class="s">${T(d?"Play again":"Play")}</span></button>`;}).join("")}</div>
    <p class="tiny">${T("Stories are retold in simple words. Krishna's actual verses are always shown with their chapter and verse number.")}</p>
    ${HOME_HELP_()}`;
-  document.getElementById("toHome").onclick=()=>mainHome();
+  document.getElementById("toHome").onclick=()=>mainHome(); bindLang(()=>chapters());
   document.getElementById("ch12").onclick=()=>storyOne(1);app.querySelectorAll(".ch[data-ch]").forEach(b=>b.onclick=()=>storyOne(+b.dataset.ch));
   window.scrollTo(0,0);
 }
@@ -2231,6 +2298,25 @@ tts.onchange=()=>{ if(tts.checked) speak(say.innerHTML); else if(synth) try{synt
 startScene(0);
 }
 
+/* ---------- bottom tab bar: shown on the five main screens only ---------- */
+(function(){
+  const I={
+    home:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    gita:'<path d="M4 5c3-1 5.5-.6 8 1.2C14.5 4.4 17 4 20 5v13c-3-1-5.5-.6-8 1.2C9.5 17.4 7 17 4 18z"/><path d="M12 6.2v13"/>',
+    ramayan:'<path d="M7 3c6 3 6 15 0 18"/><path d="M7 3v18"/><path d="M3 12h15"/><path d="M15 9l3 3-3 3"/>',
+    ask:'<path d="M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4-3 7-7 10z"/>',
+    diary:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18M11 8h4M11 12h4"/>'};
+  const TABS=[["home","Home",()=>mainHome()],["gita","Gita",()=>chapters()],["ramayan","Ramayan",()=>window.Ramayan&&window.Ramayan.open()],["ask","Ask",()=>feelings()],["diary","Diary",()=>diary()]];
+  const nav=document.createElement("nav"); nav.className="tabbar"; document.body.appendChild(nav);
+  function paint(){
+    const r=app.querySelector("[data-root]"), cur=r?r.dataset.root:null;
+    document.body.classList.toggle("tabs",!!cur);
+    nav.setAttribute("aria-label",T("Main"));
+    nav.innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}"${k===cur?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${T(l)}</span></button>`).join("");
+    nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{const t=TABS.find(x=>x[0]===b.dataset.tab); if(t) t[2]();});
+  }
+  new MutationObserver(paint).observe(app,{childList:true}); paint();
+})();
 (function(){const b=document.createElement("button");b.type="button";b.id="soundBtn";b.className="soundbtn";b.onclick=()=>Sound.toggle();document.body.appendChild(b);Sound.paint();})();
 // Helpers the Ramayan section (ramayan.js) uses.
 window.GG={T,TF,bil,bilVerses,SCR,svg,sky,hills,esc,Sound,addCard,mainHome,HOME_HELP_,stopVoice,langBar,bindLang,CRISIS,lang:()=>LANG,fam:()=>FAM};
