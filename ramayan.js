@@ -26,7 +26,7 @@ const SPEAKERS={
   D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"], Sr:["Surasa","#2f7a5a"], Lk:["Lankini","#5a3a6a"], Vb:["Vibhishan","#c8641e"], An:["Angad","#2f8a6a"]
 };
 
-/* ---------- Kand list (only Bal Kand is ready so far) ---------- */
+/* ---------- Kand list ---------- */
 const KANDLIST=[
   [1,"Bal Kand","Ram's childhood and Sita's swayamvar"],
   [2,"Ayodhya Kand","Kaikeyi's boons, exile and Bharat's love"],
@@ -782,6 +782,83 @@ const KANDS={1:{
        ref:REF_LAN,rom:"Sauraj dheeraj tehi rath chaaka",card:v=>TF("My chariot of dharma runs on: <strong>{v}</strong>",v),
        on:()=>[
         {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Lanka Kand. Next comes Uttar Kand: coming home, and Ram Rajya."}]}]}
+ ]}
+]},
+7:{
+  title:"Uttar Kand · Coming Home",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"Bharat has waited fourteen years. Ram comes home to Ayodhya, and the whole city lights up. Ram becomes king, and his kingdom, Ram Rajya, is a place where everyone is kind to each other.",
+  talk:"What is one thing we could do together this week to make our home feel a little more like Ram Rajya?",
+  scenes:[
+ { art:()=>svg(sky(S.news?"#ffe9c2":"#c8d0e0",S.news?"#fff8ea":"#eef0f6")+hills("#a8c890","#8ab070")+hut(1350)+`<g transform="translate(-100 362) scale(.6)">${throne(true)}</g>`+person(780,830,.85,{id:"B",skin:"#3f6fb8",dress:"#a0703a",trim:"#6b4423",crown:"jata",fold:true,mood:S.news?"happy":"sad"})+(S.news?HANU(1080,830,.7,{mood:"happy"}):tears(780,830,.85))),
+   title:"Uttar Kand", sub:"Tulsidas's Ramcharitmanas · Uttar Kand",
+   steps:[
+    {w:"N",t:"For fourteen years, Bharat has lived like a hermit in the village of Nandigram, outside Ayodhya. Ram's padukas sit on the throne, and Bharat rules only in Ram's name."},
+    {w:"N",t:"Now only one day of the fourteen years is left, and there is still no news of Ram."},
+    {w:"N",t:()=>RV(REF_UTT,"रहेउ एक दिन अवधि अधारा। समुझत मन दुख भयउ अपारा॥","Raheu ek din avadhi adhaara, samujhat man dukh bhayau apaara.","Only one day was left of the promised time. Thinking of this, Bharat's heart filled with endless sorrow.")},
+    {w:"B",t:"Has Ram forgotten me? Did I do something wrong? If he doesn't come tomorrow, how will I live?"},
+    {act:"tap",flag:"news",w:"N",q:"Just then, someone appears, like a boat for a person drowning in sorrow.",label:"Hanuman brings the news",
+     on:()=>[
+      {w:"Hn",t:"Bharat, the one you're longing for, Ram, is safe and well. He's on his way with Sita and Lakshman. He'll be here very soon."},
+      {w:"N",t:"Bharat can hardly breathe for joy. He hugs Hanuman again and again, and asks him to tell the whole story."},
+      {act:"choice",w:"N",q:"Who waits for <em>you</em> to come home?",
+       opts:[["My parents","parents"],["My children","kids"],["My partner","partner"],["Friends or family far away","far"]],
+       on:k=>[{w:"N",t:{parents:"Then when you can, call them before you visit, like Hanuman. Waiting is easier when you know someone is coming.",kids:"Then the moment you walk in matters more than you think. To them, you are the Ram coming home.",partner:"Then make the homecoming count tonight, even if it's just a normal day.",far:"Distance makes the waiting long. A message today could be their Hanuman."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky("#2a3060","#4a4f88")+palace()+diyaRow(S.diyas||0)+RAM(620,760,.75,{mood:"happy"})+SITA(820,760,.7,{mood:"happy"})+OLDW(380,760,.7,{id:"U",skin:"#d9a675",dress:"#f6eedf",trim:"#7a4fb0",bless:true})+person(1080,760,.72,{id:"B",skin:"#3f6fb8",dress:"#2f8a6a",trim:GOLDC,crown:"jata",mood:"happy"})+(S.many?[220,1300,1460].map((x,i)=>RAM(x,760,.5,{mood:"happy",still:true})).join(""):"")),
+   steps:[
+    {w:"N",t:"Pushpak lands. The whole of Ayodhya has come out: mothers, brothers, guru, friends, children. The city is decorated from end to end."},
+    {act:"tapcount",key:"diyas",n:5,w:"N",q:"Many families remember this homecoming at Diwali. Light five diyas to welcome Ram home!",label:k=>`Light a diya (${k} of 5)`,
+     on:()=>[
+      {w:"N",t:"Everyone wants to hug Ram first. Thousands of people, all longing for him at once."},
+      {act:"tap",flag:"many",w:"N",q:"What will Ram do?",label:"See what Ram does",
+       on:()=>[
+        {w:"N",t:()=>RV(REF_UTT,"अमित रूप प्रगटे तेहि काला। जथाजोग मिले सबहि कृपाला॥","Amit roop pragate tehi kaala, jathaajog mile sabahi kripaala.","At that moment, the kind Lord appeared in countless forms, and met every single person in just the way they needed.")},
+        {w:"N",t:"Every person felt that Ram had come to them first. That is how God's love works: no one has to wait in a queue."},
+        {act:"choice",w:"N",q:"If you came home after fourteen years, who would you hug first?",
+         opts:[["My mother or father","parent"],["My brother or sister","sibling"],["My grandparents","grand"],["Everyone at once!","all"]],
+         on:k=>[{w:"N",t:{parent:"Then think of Kaushalya, holding Ram after fourteen years. Maybe give that hug a little early, today.",sibling:"Then think of Bharat. Some brothers and sisters wait for us more than we know.",grand:"Grandparents keep the light on for us for years. They'd love to hear from you.",all:"Ram's answer exactly! Love that has room for everyone."}[k]}]}]}]}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+palace()+`<g transform="translate(800 790)"><circle cy="-260" r="320" fill="#fff3b0" opacity="${S.tilak?".5":".2"}" class="pulse"/><rect x="-300" y="-270" width="600" height="270" rx="26" fill="#d99a00"/><rect x="-260" y="-230" width="520" height="150" rx="18" fill="#e05a47"/></g>`+RAM(700,760,.75,{mood:"happy",bow:false,glow:S.tilak})+SITA(900,760,.7,{mood:"happy"})+HANU(800,880,.42,{fold:true,still:true})+SAGE(330,820,.75,{id:"G",bless:S.tilak,dress:"#f6eedf",trim:"#c45f12"})+LAKSH(1270,820,.65,{fold:true})),
+   steps:[
+    {w:"N",t:"Guru Vasishtha calls for the coronation. Ram, dressed as a king again, sits on the throne with Sita beside him."},
+    {act:"tap",flag:"tilak",w:"N",q:"The whole kingdom holds its breath.",label:"Guru Vasishtha gives the royal tilak",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_UTT,"राम राज बैठें त्रैलोका। हरषित भए गए सब सोका॥","Ram raaj baithen trailoka, harashit bhae gae sab soka.","When Ram sat on the royal throne, all three worlds were filled with joy, and every sorrow went away.")},
+      {w:"N",t:"After the celebrations, Ram gives gifts to all his friends, the monkeys and the bears, and sends them home with love. Only Hanuman asks to stay, to serve Ram for ever."},
+      {w:"Hn",t:"Lord, I don't need gifts. Just let me stay close to your feet."}]}
+ ]},
+ { art:()=>svg(sky("#cfe8f5","#f0f8fc")+hills("#7cc576","#5aa85a")+palace()+[[200,"#f7c948","#e05a47"],[420,"#2f8a6a",GOLDC],[1180,"#7a4fb0",GOLDC],[1400,"#f08a24","#2f5fa8"]].map(([x,d,t],i)=>person(x,840,.55,{dress:d,trim:t,sari:i%2===1,mood:"happy",child:i===2})).join("")+(S.rr?`<circle cx="800" cy="500" r="300" fill="#fff3b0" opacity=".35" class="pulse"/>`:"")+RAM(700,840,.6,{mood:"happy",bow:false})+SITA(880,840,.58,{mood:"happy"})),
+   steps:[
+    {w:"N",t:"Ram rules Ayodhya for many years. People still call a good and fair way of life \"Ram Rajya\". Tulsidas describes it like this:"},
+    {w:"N",t:()=>RV(REF_UTT,"दैहिक दैविक भौतिक तापा। राम राज नहिं काहुहि ब्यापा॥","Daihik daivik bhautik taapa, Ram raaj nahin kaahuhi byaapa.","In Ram Rajya, no one suffered pain of the body, troubles from nature, or harm from others.")},
+    {w:"N",t:()=>RV(REF_UTT,"सब नर करहिं परस्पर प्रीती।","Sab nar karahin paraspar preeti.","Everyone loved one another.")},
+    {w:"N",t:"It wasn't a perfect kingdom because of gold or armies. It was perfect because people cared for each other."},
+    {act:"choice",w:"N",q:"What would make our home a little more like Ram Rajya?",
+     opts:[["More patience with each other","patience"],["Eating together","eat"],["Fewer screens, more talking","talk"],["Sharing the chores","help"]],
+     on:k=>{S.rr=true;return [{w:"N",t:{patience:"Then let's start small: one deep breath before answering someone today.",eat:"Then pick one meal this week where everyone sits together. That table can be your Ayodhya.",talk:"Then try one screen-free hour this week, just to talk. You may be surprised what you hear.",help:"Then let everyone take one job this week, even the little ones. In Ram Rajya, everyone did their part."}[k]}];}}
+ ]},
+ { art:()=>svg(sky("#ffe3b0","#fff6e6")+palace()+RAM(800,820,.85,{mood:"happy",bow:false,bless:true})+[[260,"#f7c948"],[440,"#2f8a6a"],[1160,"#7a4fb0"],[1340,"#f08a24"]].map(([x,d],i)=>person(x,840,.55,{dress:d,trim:GOLDC,sari:i%2===0,fold:true,mood:"happy"})).join("")),
+   steps:[
+    {w:"N",t:"One day, Ram calls together his gurus, the brahmins and all the people of Ayodhya. As king, he has something to teach them."},
+    {w:"R",t:()=>RV(REF_UTT,"बड़ें भाग मानुष तनु पावा। सुर दुर्लभ सब ग्रंथन्हि गावा॥","Baden bhaag maanush tanu paava, sur durlabh sab granthanhi gaava.","It's a great fortune to be born human. All the holy books say that even the gods find it hard to get.")},
+    {w:"R",t:"So don't waste this life. Use it to do good."},
+    {w:"R",t:()=>RV(REF_UTT,"पर हित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥","Par hit saris dharm nahin bhaai, par peeda sam nahin adhamaai.","My brothers, there is no dharma as great as doing good for others, and no wrong as low as causing others pain.")},
+    {w:"N",t:"That's the whole Ramayan in one line. Everything Ram did, he did for others."},
+    {act:"write",w:"N",q:"Make your card. One way I'll do good for someone else this week:",ph:"e.g. Cook for my neighbour who's unwell",
+     ref:REF_UTT,rom:"Par hit saris dharm nahin bhaai",card:v=>TF("Par hit saris dharm nahin bhaai. This week I will: <strong>{v}</strong>",v)}
+ ]},
+ { art:()=>svg(sky("#ffe9c2","#fff8ea")+`<circle cx="800" cy="430" r="330" fill="#fff3b0" opacity=".45" class="pulse"/>`+hills("#7cc576","#5aa85a")+RAM(700,820,.85,{mood:"happy",bow:false,bless:true})+SITA(900,820,.8,{mood:"happy"})+LAKSH(450,830,.68,{fold:true})+person(1150,830,.68,{id:"B",skin:"#3f6fb8",dress:"#2f8a6a",trim:GOLDC,crown:"mukut",fold:true,mood:"happy"})+HANU(800,880,.42,{fold:true,still:true})+(S.end?diyaRow(5):"")),
+   steps:[
+    {w:"N",t:"Tulsidas says this story was first told by Lord Shiva to Parvati, and by the wise crow Kakbhushundi to Garuda. Now it has been told to you."},
+    {w:"N",t:"Tulsidas ends his Ramayan here, in joy, with Ram and Sita together in Ayodhya. (Other Ramayans, like Valmiki's, go on to tell more.)"},
+    {w:"N",t:"We began the Ramayan with Tulsidas's prayer. Let's end with it too:"},
+    {w:"N",t:()=>RV(REF_BAL,"मंगल भवन अमंगल हारी। द्रवौ सो दसरथ अजिर बिहारी॥","Mangal bhavan amangal haari, dravau so Dasarath ajir bihaari.","He is the home of all that is good, and he takes away what is bad. May the one who played as a child in King Dasharath's courtyard be kind to us.")},
+    {act:"tap",flag:"end",w:"N",q:"You've walked with Ram through all seven Kands.",label:"Jai Siya Ram!",
+     on:()=>[
+      {w:"N",t:"<em>Jai Siya Ram!</em> You've completed the whole Ramcharitmanas, from Ram's birth to Ram Rajya. Keep the cards you made: they are your own little Ramayan."},
+      {w:"N",t:"Whenever life feels hard, you can come back to any Kand, or ask Shri Ram a question in the Ram Shalaka grid."}]}
  ]}
 ]}};
 

@@ -1175,7 +1175,7 @@ function ramDoor(){
   const cont=n?(d===0?T("Start with Bal Kand"):T(`Continue: Kand ${n}`)):T("Play any Kand again");
   return `<div class="door gita ramayan"><button type="button" id="goRam" class="doorbtn"><span class="k">${T("The Ramayan Story")}</span><span class="d">${T("Tulsidas's Ramcharitmanas, Kand by Kand, as a story you take part in.")}</span></button>
      <div class="prog" role="img" aria-label="${T(`${d} of 7 Kands done`)}"><i style="width:${d/7*100}%"></i></div>
-     <span class="p">${T(`${d} of 7 Kands done`)} · ${T(`${R.ready()} of 7 ready so far`)}</span>
+     <span class="p">${T(`${d} of 7 Kands done`)}${R.ready()<7?" · "+T(`${R.ready()} of 7 ready so far`):""}</span>
      <button type="button" id="goRamNext" class="cont">▶ ${cont}</button>
      <button type="button" id="goAskRam" class="cont">🙏 ${T("Ask Shri Ram")}</button></div>`;
 }
