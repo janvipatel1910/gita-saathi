@@ -23,7 +23,7 @@ function init(){
 /* ---------- who speaks ---------- */
 const SPEAKERS={
   N:["Story","#1f8a8a"], R:["Ram","#2f5fa8"], S:["Sita","#d9534f"], L:["Lakshman","#b7791f"],
-  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"], Sr:["Surasa","#2f7a5a"], Lk:["Lankini","#5a3a6a"], Vb:["Vibhishan","#c8641e"]
+  D:["King Dasharath","#7a4fb0"], V:["Vishwamitra","#7a4fb0"], P:["Parashuram","#b03a2e"], U:["Kaushalya","#7a4fb0"], J:["King Janak","#7a4fb0"], G:["Guru Vasishtha","#7a4fb0"], K:["Kaikeyi","#a0522d"], M:["Manthara","#6b6b80"], T:["Kevat","#1f6f8b"], B:["Bharat","#2f8a6a"], A:["Anasuya","#7a4fb0"], W:["Surpanakha","#8b3a8b"], Y:["Jatayu","#8b5a2b"], H:["Shabari","#2f6f4a"], X:["Ravana","#6b2020"], Hn:["Hanuman","#c8641e"], Su:["Sugriva","#8a6a2a"], Va:["Vali","#6b4a2a"], Jm:["Jambavan","#4a3a30"], Sp:["Sampati","#8b5a2b"], Sr:["Surasa","#2f7a5a"], Lk:["Lankini","#5a3a6a"], Vb:["Vibhishan","#c8641e"], An:["Angad","#2f8a6a"]
 };
 
 /* ---------- Kand list (only Bal Kand is ready so far) ---------- */
@@ -141,6 +141,8 @@ const lankaCity=(fire)=>`<rect y="640" width="1600" height="260" fill="${fire?"#
 const ramHouse=()=>`<rect y="700" width="1600" height="200" fill="#c9b08a"/><g transform="translate(560 800)"><path d="M-260 -300 L0 -460 L260 -300Z" fill="#c45f12"/><rect x="-230" y="-300" width="460" height="300" fill="#f3d9a8"/><rect x="-50" y="-170" width="100" height="170" fill="#8b5a2b"/><g stroke="#2f5fa8" stroke-width="9" fill="none" stroke-linecap="round"><path d="M-170 -260 Q-120 -200 -170 -140"/><line x1="-200" y1="-200" x2="-110" y2="-200"/><path d="M170 -260 Q120 -200 170 -140"/><line x1="200" y1="-200" x2="110" y2="-200"/></g></g>${[230,330,800,900].map(x=>`<g transform="translate(${x} 800)"><rect x="-26" y="-40" width="52" height="40" fill="#c45f12"/><circle cy="-70" r="34" fill="#3e8e4a"/><circle cx="-18" cy="-92" r="20" fill="#4fa35a"/><circle cx="18" cy="-92" r="20" fill="#4fa35a"/></g>`).join("")}`;
 const ashokTree=()=>`<g transform="translate(1150 820)"><rect x="-34" y="-420" width="68" height="420" fill="#7a4e2a"/><circle cy="-470" r="230" fill="#3e8e4a"/><circle cx="-150" cy="-400" r="140" fill="#4fa35a"/><circle cx="150" cy="-400" r="140" fill="#4fa35a"/>${[[-120,-520],[60,-560],[170,-430],[-60,-420],[-190,-380],[100,-480]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="18" fill="#e0453a"/>`).join("")}</g>`;
 const surasa=(small)=>`<g transform="translate(1100 560)"><path d="M-330 340 Q-260 120 -60 110 Q160 100 300 340Z" fill="#2f7a5a"/><circle r="${small?190:170}" fill="#3e9a6a"/><circle cx="-60" cy="-60" r="18" fill="#fff"/><circle cx="60" cy="-60" r="18" fill="#fff"/><circle cx="-56" cy="-56" r="9" fill="${INK}"/><circle cx="56" cy="-56" r="9" fill="${INK}"/>${small?`<path d="M-50 40 q50 40 100 0" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<ellipse cy="60" rx="110" ry="70" fill="#4a1a20"/>`}</g>`;
+const bridge=(n)=>{let g="";const per=3;for(let i=0;i<n*per;i++){const x=960+i*40;g+=`<rect x="${x}" y="${630+(i%2)*16}" width="${40}" height="30" rx="10" fill="#9aa0a8" stroke="#7d838b" stroke-width="3"/>`;}return g+`<g transform="translate(1560 560)"><path d="M-60 120 L0 -60 L60 120Z" fill="#6a5a4a"/></g>`;};
+const dharmaRath=()=>`<g transform="translate(800 380)" opacity=".95"><circle r="210" fill="#fff3b0" opacity=".45" class="pulse"/>${[-130,130].map(x=>`<g transform="translate(${x} 90)"><circle r="70" fill="none" stroke="${GOLDC}" stroke-width="14"/>${[0,45,90,135].map(a=>`<line x1="-70" y1="0" x2="70" y2="0" stroke="${GOLDC}" stroke-width="6" transform="rotate(${a})"/>`).join("")}</g>`).join("")}<rect x="-180" y="-10" width="360" height="70" rx="16" fill="#e8a13d"/><line x1="0" y1="-10" x2="0" y2="-180" stroke="#8b4a1c" stroke-width="10"/><path d="M0 -180 L120 -150 L0 -120Z" fill="#e05a47"/></g>`;
 const OLDW=(x,y,s,o)=>person(x,y,s,Object.assign({sari:true,hairColor:"#cfcfd6"},o||{}));
 const EXILE={crown:"jata",dress:"#a0703a",trim:"#6b4423"};
 const BOY=(x,y,s,o)=>person(x,y,s,Object.assign({child:true,crown:"mukut",dress:"#f7c948",trim:"#e05a47"},o||{}));
@@ -688,6 +690,98 @@ const KANDS={1:{
        ref:REF_SUN,rom:"Aae saran tajaun nahin taahu",card:v=>TF("Like Ram, I will welcome: <strong>{v}</strong>",v),
        on:()=>[
         {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Sundar Kand. Next comes Lanka Kand: the bridge, and the battle for Sita."}]}]}
+ ]}
+]},
+6:{
+  title:"Lanka Kand · The Chariot of Dharma",
+  sub:"An interactive Ramayan story",
+  langs:["hi","gu"],
+  kids:"Ram's army builds a bridge across the sea. Angad stands so firm that nobody can move his foot. Hanuman carries a whole mountain to save Lakshman. Ram wins with courage, patience and truth, and Sita comes home.",
+  talk:"Ram said courage, patience, truth and good character are the wheels of a chariot that never loses. Which of these is strongest in our family?",
+  scenes:[
+ { art:()=>svg(sky("#bfe3f5","#eef8fc")+sea()+bridge(S.stones||0)+RAM(330,830,.75,Object.assign({},EXILE))+BEAR(560,840,.6,{bless:true})+VANAR(780,840,.5,{crown:"",dress:"#2f8a6a"})+VANAR(900,840,.5,{crown:"",dress:"#e05a47"})+(S.linga?`<g transform="translate(150 840)"><circle cy="-80" r="110" fill="#fff3b0" opacity=".5" class="pulse"/><rect x="-60" y="-20" width="120" height="20" rx="6" fill="#8a8a96"/><path d="M-30 -20 V-110 Q0 -150 30 -110 V-20Z" fill="#6a6a76"/><path d="M-22 -95 h44 M-22 -80 h44 M-22 -65 h44" stroke="#f5f5f5" stroke-width="5"/></g>`:"")),
+   title:"Lanka Kand", sub:"Tulsidas's Ramcharitmanas · Lanka Kand",
+   steps:[
+    {w:"N",t:"Ram's army reaches the shore. Nal and Neel begin to build a bridge across the ocean, and every monkey and bear helps."},
+    {w:"Jm",t:()=>RV(REF_LAN,"राम चरन पंकज उर धरहू। कौतुक एक भालु कपि करहू॥","Ram charan pankaj ur dharahu, kautuk ek bhaalu kapi karahu.","Bears and monkeys, hold Ram's lotus feet in your hearts, and let's do something amazing together.")},
+    {act:"tapcount",key:"stones",n:5,w:"N",q:"Help build the bridge! Carry five stones to Nal and Neel.",label:k=>`Carry a stone (${k} of 5)`,
+     on:()=>[
+      {w:"N",t:()=>RV(REF_LAN,"श्री रघुबीर प्रताप ते सिंधु तरे पाषान।","Shri Raghubeer prataap te sindhu tare paashaan.","By Shri Ram's power, even stones floated on the ocean.")},
+      {act:"choice",w:"N",q:"Big tasks feel easier when…",
+       opts:[["Everyone helps a little","all"],["Someone leads the way","lead"],["We believe it can be done","believe"]],
+       on:k=>{S.linga=true;return [{w:"N",t:{all:"Exactly. No single monkey built that bridge. Every stone mattered.",lead:"True. Nal and Neel led, and Jambavan cheered everyone on.",believe:"Yes. The stones floated because of faith in Ram."}[k]},
+        {w:"N",t:"Before crossing, Ram sets up a Shiva lingam on the shore and worships it. Today this place is called Rameshwaram."},
+        {w:"R",t:()=>RV(REF_LAN,"लिंग थापि बिधिवत करि पूजा। सिव समान प्रिय मोहि न दूजा॥","Ling thaapi bidhivat kari pooja, Siv samaan priya mohi na dooja.","Ram set up the lingam and worshipped it properly. Then he said: no one is as dear to me as Shiva.")},
+        {w:"N",t:"Ram loves Shiva, and Shiva loves Ram. Those who truly love God never look down on another way of worshipping."}];}}]}
+ ]},
+ { art:()=>svg(sky("#e0d4e8","#f4eef8")+palace()+RAVAN(1150,820,.8,{mood:S.push>=3?"sad":"angry"})+VANAR(560,820,.8,{id:"An",crown:"mukut",dress:"#2f8a6a",mood:"happy"})+(S.push?`<circle cx="560" cy="815" r="${50+S.push*12}" fill="#fff3b0" opacity=".55" class="pulse"/>`:"")),
+   steps:[
+    {w:"N",t:"Ram wants to avoid war if he can. He sends young Angad, Vali's son, to Ravana's court with one last message of peace."},
+    {w:"An",t:"Ravana, return Sita to Ram and ask for his forgiveness. He is kind. He will spare you and your family."},
+    {w:"X",t:"A monkey dares to advise me? My warriors will throw you out!"},
+    {w:"An",t:()=>RV(REF_LAN,"जौं मम चरन सकसि सठ टारी। फिरहिं राम सीता मैं हारी॥","Jaun mam charan sakasi sath taari, phirahin Ram Sita main haari.","Foolish one, if you can move my foot even a little, Ram will turn back, and I'll have lost Sita for him.")},
+    {act:"tapcount",key:"push",n:3,w:"N",q:"Ravana's mightiest warriors try to move Angad's foot. Try it yourself!",label:k=>`Push the foot (${k} of 3)`,
+     on:()=>[
+      {w:"N",t:"Not even a little! The great warriors give up, embarrassed. Then Ravana himself gets up to grab Angad's foot."},
+      {w:"An",t:"Why hold my feet? If you want to be saved, go and hold Ram's feet."},
+      {w:"N",t:"Angad wasn't steady because of his muscles. He was steady because he stood for something true."},
+      {act:"choice",w:"N",q:"When is it hardest for you to stand firm?",
+       opts:[["When people laugh at me","laugh"],["When I'm tired","tired"],["When someone I respect disagrees","respect"]],
+       on:k=>[{w:"N",t:{laugh:"Angad stood alone in a court full of mocking rakshasas. Remembering why you're standing keeps your feet steady.",tired:"Then rest first. Standing firm doesn't mean never resting. Even Angad went back to Ram after his task.",respect:"That's the hardest. Listen carefully, then stay true to what you know is right."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky(S.herb?"#ffd9a8":"#1e2450",S.herb?"#fff3dc":"#3a3f78")+forest("#4a6a4a","#3a5a3a")+`<g transform="translate(1000 800) rotate(-90)">${LAKSH(0,0,.75,{mood:S.herb?"happy":"closed",still:true})}</g>`+RAM(620,830,.8,Object.assign({mood:S.herb?"happy":"sad"},EXILE))+(S.herb?"":tears(620,830,.8))+(S.herb?`<g transform="translate(1300 360)"><path d="M-150 80 L-40 -90 L30 0 L90 -60 L170 80Z" fill="#7a9a5a"/>${[[-60,30],[20,40],[90,20]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="14" fill="#fff3b0" class="pulse"/>`).join("")}</g>`+HANU(1300,640,.5,{mood:"happy"}):"")),
+   steps:[
+    {w:"N",t:"The battle begins. One night, Ravana's son Meghnad strikes Lakshman with a powerful weapon called Shakti. Lakshman falls, and doesn't wake up."},
+    {w:"N",t:"Ram holds his brother in his lap. The great hero, who never cried for himself, cries as any brother would."},
+    {w:"R",t:()=>RV(REF_LAN,"सुत बित नारि भवन परिवारा। होहिं जाहिं जग बारहिं बारा॥","Sut bit naari bhavan parivaara, hohin jaahin jag baarahin baara.","Children, wealth, a wife, a home, a family: in this world they come and go, again and again.")},
+    {w:"R",t:"But a brother like you can never be found again. Wake up, Lakshman."},
+    {w:"N",t:"The healer Sushen says only one herb can save him: sanjeevani, which grows on a faraway mountain. And it must arrive before sunrise."},
+    {act:"tap",flag:"herb",w:"N",q:"Who can fly that far, that fast?",label:"Hanuman flies for the herb",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_LAN,"देखा सैल न औषध चीन्हा। सहसा कपि उपारि गिरि लीन्हा॥","Dekha sail na aushadh cheenha, sahasa kapi upaari giri leenha.","He found the mountain, but couldn't tell which herb it was. So, all at once, Hanuman pulled up the whole mountain.")},
+      {w:"N",t:"He flies back with the whole mountain before dawn. Sushen gives Lakshman the herb, and Lakshman sits up as if waking from sleep. Ram hugs Hanuman again and again."},
+      {act:"choice",w:"N",q:"When someone you love is unwell, what helps you most?",
+       opts:[["Praying","pray"],["Doing something practical","do"],["Being with them","be"],["Talking to someone","talk"]],
+       on:k=>[{w:"N",t:{pray:"Ram wept, and still asked for help. Prayer and help go together.",do:"That's Hanuman's way! Sometimes love looks like a long journey in the night.",be:"Ram never left Lakshman's side. Being there is a kind of medicine too.",talk:"That's wise. Even Ram didn't carry his grief alone; Hanuman, Jambavan and Sushen were all with him."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky("#ffd9a8","#fff3dc")+hills("#c9b08a","#b09a70")+chariot(1250,600)+RAVAN(1250,560,.45,{mood:"angry",still:true})+RAM(560,830,.85,Object.assign({},EXILE))+VIBHI(300,830,.75,{mood:S.rath?"happy":"sad",fold:true})+(S.rath?dharmaRath():"")),
+   steps:[
+    {w:"N",t:"The last battle is near. Ravana arrives in a huge chariot. Ram stands on bare feet, with no chariot and no armour."},
+    {w:"Vb",t:"Lord, you have no chariot, no armour, not even shoes. How will you beat him?"},
+    {w:"R",t:"Friend, the chariot that wins is a different kind of chariot."},
+    {w:"R",t:()=>RV(REF_LAN,"सौरज धीरज तेहि रथ चाका। सत्य सील दृढ़ ध्वजा पताका॥","Sauraj dheeraj tehi rath chaaka, satya seel dridh dhvaja pataaka.","Courage and patience are the wheels of that chariot. Truth and good character are its strong flag and banner.")},
+    {w:"R",t:"Whoever rides this chariot of dharma can never be defeated."},
+    {act:"choice",w:"N",q:"Which wheel does your chariot need most right now?",
+     opts:[["Courage","courage"],["Patience","patience"],["Truth","truth"],["Good character","seel"]],
+     on:k=>{S.rath=true;return [{w:"N",t:{courage:"Then take one brave step this week, however small. Courage grows when you use it.",patience:"Then slow down one thing today. Patience is a wheel that turns quietly.",truth:"Then say one true thing you've been avoiding, kindly. Truth keeps the chariot straight.",seel:"Then be gentle in what you do today, even when others aren't. That's the flag people see."}[k]}];}}
+ ]},
+ { art:()=>svg(sky(S.light?"#fff3c4":"#e8c8a8",S.light?"#fffbe8":"#f8e8d8")+hills("#c9b08a","#b09a70")+RAM(560,830,.9,Object.assign({glow:S.light},EXILE))+(S.light?`<circle cx="1100" cy="400" r="60" fill="#fffbe0" class="pulse"/><path d="M1060 420 Q820 300 620 520" stroke="#fff3b0" stroke-width="18" fill="none" stroke-linecap="round" opacity=".8"/>`+VIBHI(1150,830,.75,{fold:true,mood:"sad"}):VIBHI(1000,830,.75,{fold:true})+LAKSH(300,830,.75,Object.assign({},EXILE)))),
+   steps:[
+    {w:"N",t:"The battle between Ram and Ravana is long and fierce. Each time Ram's arrows strike Ravana's heads, they grow back."},
+    {w:"N",t:"At last, Vibhishan tells Ram Ravana's secret, and Ram's arrows end the battle. Ravana falls."},
+    {act:"tap",flag:"light",w:"N",q:"And then something surprising happens.",label:"Watch what happens",
+     on:()=>[
+      {w:"N",t:()=>RV(REF_LAN,"तासु तेज समान प्रभु आनन। हरषे देखि संभु चतुरानन॥","Taasu tej samaan prabhu aanan, harashe dekhi Sambhu chaturaanan.","His light went into the Lord's face. Seeing this, Shiva and Brahma were filled with joy.")},
+      {w:"N",t:"Even Ravana's soul is taken in by Ram. Ram fought against what Ravana did, not against Ravana himself."},
+      {w:"R",t:()=>RV(REF_LAN,"कृपादृष्टि प्रभु ताहि बिलोका। करहु क्रिया परिहरि सब सोका॥","Kripaadrishti prabhu taahi biloka, karahu kriya parihari sab soka.","The Lord looked at Vibhishan with kindness and said: set your sorrow aside, and perform his last rites.")},
+      {w:"N",t:"Ram makes sure his enemy is given a respectful farewell. Then Vibhishan is crowned King of Lanka."},
+      {act:"choice",w:"N",q:"Can we stand against what someone did, without hating them?",
+       opts:[["Yes","yes"],["It's very hard","hard"],["I'm not sure","unsure"]],
+       on:k=>[{w:"N",t:{yes:"That's what Ram showed. Hate keeps the battle going inside us long after it ends outside.",hard:"It is. Ram makes it look easy, but it's something we practise all our lives.",unsure:"That's honest. It's a big question. Ram's answer was to stop the wrong, then let go of the anger."}[k]}]}]}
+ ]},
+ { art:()=>svg(sky(S.out?"#ffe9c2":"#ffd0a0",S.out?"#fff8ea":"#ffeedd")+hills("#7cc576","#5aa85a")+`<g transform="translate(1050 830)"><circle cy="-200" r="${S.out?260:200}" fill="#ffb36b" opacity=".4" class="pulse"/><path class="flick" d="M0 -360 C140 -200 110 -20 0 0 C-110 -20 -140 -200 0 -360Z" fill="#ffd36b" opacity=".85"/></g>`+(S.out?SITA(1050,830,.8,{mood:"happy",glow:true}):"")+RAM(560,830,.85,Object.assign({mood:S.out?"happy":"sad"},EXILE))+LAKSH(330,830,.72,Object.assign({},EXILE))+HANU(1400,830,.6,{fold:true})),
+   steps:[
+    {w:"N",t:"Hanuman takes the news to Sita. At last, she will see Ram again."},
+    {w:"N",t:"Remember: before Ravana came, Ram had asked the real Sita to stay safe inside Agni, the fire god. Only her reflection was taken to Lanka. Now the real Sita must return."},
+    {w:"N",t:()=>RV(REF_LAN,"श्रीखंड सम पावक प्रबेस कियो सुमिरि प्रभु मैथिली।","Shreekhand sam paavak prabes kiyo sumiri prabhu Maithili.","Remembering her Lord, Sita stepped into the fire, and it felt as cool as sandalwood.")},
+    {act:"tap",flag:"out",w:"N",q:"The fire glows brighter and brighter.",label:"Agni brings Sita back to Ram",
+     on:()=>[
+      {w:"N",t:"Agni himself steps out of the flames, holding the real Sita's hand, and gives her back to Ram. Everyone bows. The gods shower flowers."},
+      {w:"N",t:"Vibhishan brings the flying chariot, Pushpak. Ram, Sita, Lakshman, Hanuman and their friends set off for home, to Ayodhya, where Bharat has waited fourteen years."},
+      {act:"write",w:"N",q:"Make your card. Which wheel of Ram's chariot will carry me through my own battle?",ph:"e.g. Patience while I look for a job",
+       ref:REF_LAN,rom:"Sauraj dheeraj tehi rath chaaka",card:v=>TF("My chariot of dharma runs on: <strong>{v}</strong>",v),
+       on:()=>[
+        {w:"N",t:"<em>Jai Siya Ram.</em> That is the end of Lanka Kand. Next comes Uttar Kand: coming home, and Ram Rajya."}]}]}
  ]}
 ]}};
 
